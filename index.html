@@ -112,6 +112,27 @@ h3.sub{font-size:1.4rem;font-weight:800;margin:56px 0 0}
 .vid.more{aspect-ratio:9/16;max-width:100%;border-radius:18px;background:var(--cerrado);color:#fff;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;box-sizing:border-box}
 .vid.more span{color:var(--on-dark-muted)} .vid.more b{font-family:var(--display);font-size:1.6rem;color:var(--ipe)}
 
+.aviso{margin:0;background:var(--ipe);color:var(--cerrado);font-weight:600;border-radius:12px;padding:10px 14px}
+.onair.live .tag i{animation:pulse 1.2s ease-in-out infinite}
+.progs{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.prog{border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;background:var(--bg);min-width:0}
+.prog time{font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.prog h3{font-size:1.3rem;font-weight:800;line-height:1.1}
+.prog p{margin:0;color:var(--muted)}
+.prog.next{background:var(--cerrado);border-color:var(--cerrado);color:#fff}
+.prog.next time{color:var(--ipe)} .prog.next p{color:var(--on-dark-muted)}
+.yt{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:20px}
+.ytc{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+.ytc .frame{position:relative;aspect-ratio:16/9;max-width:100%;border-radius:16px;overflow:hidden;background:var(--cerrado)}
+.ytc .frame.vert{aspect-ratio:9/16}
+.ytc button{all:unset;cursor:pointer;position:absolute;inset:0;display:block}
+.ytc button img{width:100%;height:100%;object-fit:cover;display:block}
+.ytc button span{position:absolute;left:12px;bottom:12px;background:var(--ipe);color:var(--cerrado);font-weight:600;padding:6px 12px;border-radius:999px;font-size:.9rem}
+.ytc button:focus-visible{outline:3px solid var(--ipe);outline-offset:-3px}
+.ytc iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ytc figcaption{font-weight:600;line-height:1.3}
+.ytc figcaption small{display:block;font-weight:400;color:var(--muted);margin-top:4px}
+.stamp{font-size:.85rem}
 footer{background:var(--cerrado);color:var(--on-dark-muted)}
 footer .wrap{padding-block:40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center}
 footer a{color:var(--ipe)}
@@ -137,6 +158,7 @@ footer a{color:var(--ipe)}
         <b>prosa<span>pública</span></b>
       </a>
       <ul>
+        <li><a href="#programas">Programas</a></li>
         <li><a href="#quadros">Quadros</a></li>
         <li><a href="#pauta">Mande sua pauta</a></li>
         <li><a href="#assista">Assista</a></li>
@@ -150,7 +172,8 @@ footer a{color:var(--ipe)}
       </div>
 
       <div class="onair" id="onair">
-        <span class="tag"><i></i>Rádio Jataí Goiás · estreia em breve</span>
+        <span class="tag"><i></i><span id="statusTxt">Rádio Jataí Goiás</span></span>
+        <p class="aviso" id="aviso" hidden></p>
         <div class="when">
           <div><small>Dias</small><strong>Seg a Sex</strong></div>
           <div><small>Horário</small><strong>16h às 18h</strong></div>
@@ -168,6 +191,15 @@ footer a{color:var(--ipe)}
 </header>
 
 <main>
+  <section class="block alt" id="programas" hidden>
+    <div class="wrap">
+      <p class="eyebrow">No ar</p>
+      <h2>Os últimos programas.</h2>
+      <p class="intro">O que passou pelo Prosa nos últimos dias. Perdeu? Os cortes e as entrevistas completas estão logo abaixo.</p>
+      <div class="progs" id="progs"></div>
+    </div>
+  </section>
+
   <section class="block" id="quadros">
     <div class="wrap">
       <p class="eyebrow">Os quadros</p>
@@ -216,7 +248,7 @@ footer a{color:var(--ipe)}
         <ol>
           <li>Escreva o problema e o bairro.</li>
           <li>Copie a mensagem pronta.</li>
-          <li>Envie pelo direct do Instagram: <a class="zap" href="https://ig.me/m/prosapublica" target="_blank" rel="noopener">@prosapublica</a></li>
+          <li>Envie pelo direct do Instagram: <a class="zap" href="https://ig.me/m/prosapublicajatai" target="_blank" rel="noopener">@prosapublicajatai</a></li>
         </ol>
       </div>
       <form class="form" id="pautaForm" novalidate>
@@ -228,7 +260,7 @@ footer a{color:var(--ipe)}
         <div class="out" id="out" hidden>
           <pre id="msg"></pre>
           <button class="btn ghost" type="button" id="copyBtn">Copiar mensagem</button>
-          <a class="btn" href="https://ig.me/m/prosapublica" target="_blank" rel="noopener" style="text-decoration:none">Abrir o direct do Prosa</a>
+          <a class="btn" href="https://ig.me/m/prosapublicajatai" target="_blank" rel="noopener" style="text-decoration:none">Abrir o direct do Prosa</a>
         </div>
       </form>
     </div>
@@ -237,24 +269,16 @@ footer a{color:var(--ipe)}
   <section class="block alt" id="assista">
     <div class="wrap">
       <p class="eyebrow">Assista</p>
-      <h2>Estreia oficial na terça.</h2>
-      <p class="intro">O Prosa já está no ar, de segunda a sexta, e a estreia oficial é na terça, 1º de dezembro. Enquanto isso, veja o que já saiu no Instagram.</p>
-      <div class="vids">
-        <div class="ig"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgM5hGixkHg/" data-instgrm-version="14" style="background:#fff;border:0;border-radius:18px;margin:0;max-width:540px;min-width:300px;width:100%;padding:0;overflow:hidden"><a href="https://www.instagram.com/reel/DgM5hGixkHg/" target="_blank" rel="noopener" class="ig-fb txt"><em>Gente de Jataí</em><strong>“Desiste disso. Vai fazer outra coisa.”</strong><small>Sensei Iza, campeã de karatê</small><span>Ver no Instagram</span></a></blockquote></div>
-        <div class="ig"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgLqDqXPQ-6/" data-instgrm-version="14" style="background:#fff;border:0;border-radius:18px;margin:0;max-width:540px;min-width:300px;width:100%;padding:0;overflow:hidden"><a href="https://www.instagram.com/reel/DgLqDqXPQ-6/" target="_blank" rel="noopener" class="ig-fb txt"><em>Na minha prosa</em><strong>10 mil m² públicos por um casarão. Quanto vale?</strong><small>A troca de terreno no Brisas</small><span>Ver no Instagram</span></a></blockquote></div>
-        <div class="ig"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgLGfxhRamU/" data-instgrm-version="14" style="background:#fff;border:0;border-radius:18px;margin:0;max-width:540px;min-width:300px;width:100%;padding:0;overflow:hidden"><a href="https://www.instagram.com/reel/DgLGfxhRamU/" target="_blank" rel="noopener" class="ig-fb txt"><em>Pra onde foi o dinheiro?</em><strong>Emendas dos vereadores: quem recebeu?</strong><small>R$ 1,3 milhão por vereador</small><span>Ver no Instagram</span></a></blockquote></div>
-        <div class="ig"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgKzpLHRovB/" data-instgrm-version="14" style="background:#fff;border:0;border-radius:18px;margin:0;max-width:540px;min-width:300px;width:100%;padding:0;overflow:hidden"><a href="https://www.instagram.com/reel/DgKzpLHRovB/" target="_blank" rel="noopener" class="ig-fb txt"><em>Pauta do ouvinte</em><strong>Fios de energia arrastando no chão em Jataí</strong><small>Até quando?</small><span>Ver no Instagram</span></a></blockquote></div>
-        <div class="ig"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgKWzwgx59u/" data-instgrm-version="14" style="background:#fff;border:0;border-radius:18px;margin:0;max-width:540px;min-width:300px;width:100%;padding:0;overflow:hidden"><a href="https://www.instagram.com/reel/DgKWzwgx59u/" target="_blank" rel="noopener" class="ig-fb txt"><em>Decidiram por você</em><strong>R$ 890 milhões entram em votação</strong><small>O orçamento de 2027</small><span>Ver no Instagram</span></a></blockquote></div>
-        <div class="ig"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgI-ih7xnsB/" data-instgrm-version="14" style="background:#fff;border:0;border-radius:18px;margin:0;max-width:540px;min-width:300px;width:100%;padding:0;overflow:hidden"><a href="https://www.instagram.com/reel/DgI-ih7xnsB/" target="_blank" rel="noopener" class="ig-fb txt"><em>Pra onde foi o dinheiro?</em><strong>Gasolina: R$ 4,69 aqui, R$ 3,77 em Rio Verde</strong><small>Operação da Polícia Civil nos postos</small><span>Ver no Instagram</span></a></blockquote></div>
+      <h2>O que saiu no Prosa.</h2>
+      <p class="intro">As entrevistas completas no YouTube e os cortes do programa no Instagram, sempre os mais recentes.</p>
+      <div id="ytBox" hidden>
+        <h3 class="sub">Entrevistas completas</h3>
+        <div class="yt" id="ytList"></div>
+        <p class="mais"><a id="ytMais" href="#" target="_blank" rel="noopener">Ver tudo no YouTube</a></p>
       </div>
-      <h3 class="sub">Os primeiros posts</h3>
-      <div class="vids">
-        <div class="ig"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/Df940gLkbLk/" data-instgrm-version="14" style="background:#fff;border:0;border-radius:18px;margin:0;max-width:540px;min-width:300px;width:100%;padding:0;overflow:hidden"><a href="https://www.instagram.com/p/Df940gLkbLk/" target="_blank" rel="noopener" class="ig-fb"><img src="media/carrossel-capa.jpg" alt="Carrossel de apresentação do Prosa Pública" loading="lazy"><span>Ver no Instagram</span></a></blockquote></div>
-        <div class="ig"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgAhAxxRpfF/" data-instgrm-version="14" style="background:#fff;border:0;border-radius:18px;margin:0;max-width:540px;min-width:300px;width:100%;padding:0;overflow:hidden"><a href="https://www.instagram.com/reel/DgAhAxxRpfF/" target="_blank" rel="noopener" class="ig-fb"><img src="media/reel-1-o-programa.jpg" alt="Reel: Tem programa novo em Jataí" loading="lazy"><span>Ver no Instagram</span></a></blockquote></div>
-        <figure class="vid"><video controls playsinline preload="none" poster="media/reel-2-os-quadros.jpg" src="media/reel-2-os-quadros.mp4"></video><figcaption><b>Os quadros</b>O que você vai ouvir no Prosa</figcaption></figure>
-      </div>
-      <p class="mais"><a href="https://www.instagram.com/prosapublica/" target="_blank" rel="noopener">Ver tudo no Instagram: <b>@prosapublica</b></a></p>
-      <script async src="https://www.instagram.com/embed.js"></script>
+      <h3 class="sub">Cortes no Instagram</h3>
+      <div class="vids" id="igList"></div>
+      <p class="mais"><a href="https://www.instagram.com/prosapublicajatai/" target="_blank" rel="noopener">Ver tudo no Instagram: <b>@prosapublicajatai</b></a></p>
     </div>
   </section>
 </main>
@@ -262,7 +286,8 @@ footer a{color:var(--ipe)}
 <footer>
   <div class="wrap">
     <span>Prosa Pública · Jataí, Goiás · Seg a sex, 16h às 18h, na Rádio Jataí Goiás</span>
-    <a href="https://www.instagram.com/prosapublica/" target="_blank" rel="noopener">@prosapublica no Instagram</a>
+    <span class="stamp" id="stamp"></span>
+    <a href="https://www.instagram.com/prosapublicajatai/" target="_blank" rel="noopener">@prosapublicajatai no Instagram</a>
   </div>
 </footer>
 
@@ -286,6 +311,90 @@ footer a{color:var(--ipe)}
     }catch(e){ fail(); }
   });
   audio.addEventListener('error', fail);
+
+  /* ---------- Status do programa (horário de Brasília) ---------- */
+  var DIAS=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+  function agoraBR(){
+    var p={}; new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',weekday:'short',hour:'numeric',minute:'numeric',hour12:false,year:'numeric',month:'2-digit',day:'2-digit'})
+      .formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
+    return {dow:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday), min:(+p.hour%24)*60+(+p.minute), iso:p.year+'-'+p.month+'-'+p.day};
+  }
+  var st=document.getElementById('statusTxt');
+  function status(){
+    var n=agoraBR(), util=n.dow>=1&&n.dow<=5;
+    if(util && n.min>=960 && n.min<1080){ st.textContent='Ao vivo agora · Rádio Jataí Goiás'; box.classList.add('live'); return; }
+    box.classList.remove('live');
+    var txt;
+    if(util && n.min<960) txt='hoje, às 16h';
+    else { var k=1; while([0,6].indexOf((n.dow+k)%7)>=0) k++; txt=(k===1?'amanhã':DIAS[(n.dow+k)%7])+', às 16h'; }
+    st.textContent='Próximo programa: '+txt;
+  }
+  status(); setInterval(status,60000);
+
+  /* ---------- Dados que se atualizam sozinhos ---------- */
+  function j(u){ return fetch(u+'?v='+Date.now()).then(function(r){ if(!r.ok) throw 0; return r.json(); }); }
+  function el(t,c,txt){ var e=document.createElement(t); if(c) e.className=c; if(txt!=null) e.textContent=txt; return e; }
+  function dataBR(iso){ if(!iso) return ''; var d=new Date(iso.length===10?iso+'T12:00:00-03:00':iso);
+    var t=d.toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo',weekday:'long',day:'numeric',month:'long'}); return t; }
+  var mais=[];
+
+  j('dados/config.json').then(function(c){
+    if(c.aviso){ var a=document.getElementById('aviso'); a.textContent=c.aviso; a.hidden=false; }
+  }).catch(function(){});
+
+  j('dados/central.json').then(function(c){
+    var box2=document.getElementById('progs'), n=0;
+    if(c.proximo && c.proximo.titulo){
+      var a=el('article','prog next'); a.appendChild(el('time','', 'Próximo · '+dataBR(c.proximo.data)));
+      a.appendChild(el('h3','',c.proximo.titulo)); if(c.proximo.convidado) a.appendChild(el('p','',c.proximo.convidado));
+      box2.appendChild(a); n++;
+    }
+    (c.programas||[]).slice(0,6).forEach(function(p){
+      var a=el('article','prog'); a.appendChild(el('time','',dataBR(p.data)));
+      a.appendChild(el('h3','',p.titulo)); if(p.convidado) a.appendChild(el('p','',p.convidado));
+      box2.appendChild(a); n++;
+    });
+    if(n) document.getElementById('programas').hidden=false;
+    if(c.atualizado) mais.push(c.atualizado); stamp();
+  }).catch(function(){});
+
+  j('dados/youtube.json').then(function(y){
+    var v=(y.videos||[]); if(!v.length) return;
+    var list=document.getElementById('ytList');
+    v.slice(0,6).forEach(function(x){
+      var f=el('figure','ytc'), fr=el('div','frame'+(x.short?' vert':'')), b=el('button');
+      b.type='button'; b.setAttribute('aria-label','Assistir: '+x.titulo);
+      var img=el('img'); img.loading='lazy'; img.alt=''; img.src='https://i.ytimg.com/vi/'+x.id+'/hqdefault.jpg';
+      b.appendChild(img); b.appendChild(el('span','','▶ Assistir'));
+      b.addEventListener('click',function(){ var i=document.createElement('iframe');
+        i.src='https://www.youtube-nocookie.com/embed/'+x.id+'?autoplay=1'; i.allow='autoplay; encrypted-media; picture-in-picture'; i.allowFullscreen=true; i.title=x.titulo;
+        fr.innerHTML=''; fr.appendChild(i); });
+      fr.appendChild(b); f.appendChild(fr);
+      var cap=el('figcaption','',x.titulo); cap.appendChild(el('small','',dataBR(x.publicado))); f.appendChild(cap);
+      list.appendChild(f);
+    });
+    var m=document.getElementById('ytMais'); m.href=y.canal_id?'https://www.youtube.com/channel/'+y.canal_id:'https://www.youtube.com/';
+    document.getElementById('ytBox').hidden=false;
+    if(y.atualizado) mais.push(y.atualizado); stamp();
+  }).catch(function(){});
+
+  j('dados/instagram.json').then(function(g){
+    var list=document.getElementById('igList');
+    (g.posts||[]).slice(0,6).forEach(function(p){
+      var d=el('div','ig'), q=document.createElement('blockquote');
+      q.className='instagram-media'; q.setAttribute('data-instgrm-permalink',p.link); q.setAttribute('data-instgrm-version','14');
+      q.style.cssText='background:#fff;border:0;border-radius:18px;margin:0;max-width:540px;min-width:300px;width:100%;padding:0;overflow:hidden';
+      var a=el('a','ig-fb txt'); a.href=p.link; a.target='_blank'; a.rel='noopener';
+      if(p.quadro) a.appendChild(el('em','',p.quadro)); a.appendChild(el('strong','',p.titulo||'Prosa Pública'));
+      if(p.resumo) a.appendChild(el('small','',p.resumo)); a.appendChild(el('span','','Ver no Instagram'));
+      q.appendChild(a); d.appendChild(q); list.appendChild(d);
+    });
+    var sc=document.createElement('script'); sc.async=true; sc.src='https://www.instagram.com/embed.js'; document.body.appendChild(sc);
+    if(g.atualizado) mais.push(g.atualizado); stamp();
+  }).catch(function(){});
+
+  function stamp(){ if(!mais.length) return; var m=mais.slice().sort().pop();
+    document.getElementById('stamp').textContent='Atualizado em '+new Date(m).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}); }
 
   var form=document.getElementById('pautaForm'), out=document.getElementById('out'), msg=document.getElementById('msg'), copy=document.getElementById('copyBtn');
   form.addEventListener('submit', function(e){
