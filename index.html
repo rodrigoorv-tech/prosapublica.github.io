@@ -161,12 +161,37 @@ h3.sub.small{font-size:1.15rem;margin-top:40px}
 .mini button[aria-current="true"] img{outline:3px solid var(--ipe);outline-offset:2px}
 .mini button:focus-visible{outline:3px solid var(--ipe);outline-offset:4px;border-radius:12px}
 @media (max-width:640px){.mini{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.mini button{flex:0 0 62%;scroll-snap-align:start}}
+.canais{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px}
+.canal{display:flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 16px;min-width:0}
+.canal small{color:var(--muted);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+.canal b{font-variant-numeric:tabular-nums}
+.canal:hover{border-color:var(--cerrado)}
+.form .row{display:flex;flex-wrap:wrap;gap:10px}
+.alt .form{background:var(--bg);border:1px solid var(--line)}
+.fine{margin:0;font-size:.9rem;color:var(--muted)}
+.slot{margin-block:clamp(16px,3vw,28px)}
+.slot:empty{display:none}
+.slot .vago{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;border:1px dashed var(--line);border-radius:16px;padding:16px 20px;text-decoration:none;color:var(--muted);background:transparent}
+.slot .vago b{color:var(--fg);font-weight:600}
+.slot .vago span.ir{font-weight:600;color:var(--fg);white-space:nowrap}
+.slot .vago:hover{border-color:var(--ipe)}
+.slot .marca{display:flex;align-items:center;gap:16px;border:1px solid var(--line);border-radius:16px;padding:14px 20px;text-decoration:none;color:var(--fg)}
+.slot .marca small{display:block;color:var(--muted);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}
+.slot .marca img{height:44px;width:auto;max-width:140px;object-fit:contain}
+.apoio{background:var(--surface)}
+.apoio-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:start}
+.apoio .nota{margin:16px 0 24px;font-size:.95rem;color:var(--fg);border-left:3px solid var(--ipe);padding-left:12px;max-width:52ch}
+.formas{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.formas li{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.formas b{font-family:var(--display);font-size:1.1rem}
+.formas span{color:var(--muted)}
+.fcont a{white-space:nowrap}
 footer{background:var(--cerrado);color:var(--on-dark-muted)}
 footer .wrap{padding-block:40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center}
 footer a{color:var(--ipe)}
 
 @media (max-width:820px){
-  .hero-grid,.pauta{grid-template-columns:minmax(0,1fr)}
+  .hero-grid,.pauta,.apoio-grid{grid-template-columns:minmax(0,1fr)}
   .nav ul{gap:14px;font-size:.95rem}
 }
 </style>
@@ -190,7 +215,7 @@ footer a{color:var(--ipe)}
         <li><a href="#programas">Programas</a></li>
         <li><a href="#conversa">Comentários</a></li>
         <li><a href="#quadros">Quadros</a></li>
-        <li><a href="#pauta">Mande sua pauta</a></li>
+        <li><a href="#pauta">Fale com o Prosa</a></li>
         <li><a href="#assista">Cortes</a></li>
       </ul>
     </nav>
@@ -234,6 +259,8 @@ footer a{color:var(--ipe)}
       <p class="mais"><a id="ytMais" href="https://www.youtube.com/@ProsaPublica" target="_blank" rel="noopener">Todas as entrevistas no YouTube: <b>@ProsaPublica</b></a></p>
     </div>
   </section>
+
+  <div class="wrap"><aside class="slot" data-slot="video" aria-label="Espaço de apoio"></aside></div>
 
   <section class="block alt" id="programas" hidden>
     <div class="wrap">
@@ -300,20 +327,25 @@ footer a{color:var(--ipe)}
         <p class="intro">Buraco que não fecha, posto sem médico, obra parada, decisão que ninguém explicou. Se é assunto de Jataí, pode virar prosa.</p>
         <ol>
           <li>Escreva o problema e o bairro.</li>
-          <li>Copie a mensagem pronta.</li>
-          <li>Envie pelo direct do Instagram: <a class="zap" href="https://ig.me/m/prosapublicajatai" target="_blank" rel="noopener">@prosapublicajatai</a></li>
+          <li>Toque em <b>Enviar pelo WhatsApp</b>: a mensagem já vai pronta.</li>
+          <li>Se preferir, mande pelo direct do Instagram.</li>
         </ol>
+        <div class="canais">
+          <a class="canal" href="https://wa.me/5564992841210" target="_blank" rel="noopener"><small>WhatsApp do Prosa</small><b>(64) 99284-1210</b></a>
+          <a class="canal" href="https://ig.me/m/prosapublicajatai" target="_blank" rel="noopener"><small>Direct do Instagram</small><b>@prosapublicajatai</b></a>
+        </div>
       </div>
       <form class="form" id="pautaForm" novalidate>
         <label for="bairro">Bairro</label>
         <input id="bairro" name="bairro" type="text" placeholder="Ex.: Vila Fátima" autocomplete="off">
         <label for="assunto">Qual é o problema?</label>
         <textarea id="assunto" name="assunto" placeholder="Conte o que está acontecendo, desde quando e quem já foi avisado."></textarea>
-        <button class="btn" type="submit">Montar mensagem</button>
+        <button class="btn" type="submit">Enviar pelo WhatsApp</button>
         <div class="out" id="out" hidden>
+          <p class="fine">Se o WhatsApp não abriu, copie a mensagem e mande para (64) 99284-1210 ou pelo direct do Instagram.</p>
           <pre id="msg"></pre>
-          <button class="btn ghost" type="button" id="copyBtn">Copiar mensagem</button>
-          <a class="btn" href="https://ig.me/m/prosapublicajatai" target="_blank" rel="noopener" style="text-decoration:none">Abrir o direct do Prosa</a>
+          <div class="row"><button class="btn ghost" type="button" id="copyBtn">Copiar mensagem</button>
+          <a class="btn ghost" href="https://ig.me/m/prosapublicajatai" target="_blank" rel="noopener" style="text-decoration:none">Abrir o direct</a></div>
         </div>
       </form>
     </div>
@@ -328,13 +360,32 @@ footer a{color:var(--ipe)}
       <p class="mais"><a href="https://www.instagram.com/prosapublicajatai/" target="_blank" rel="noopener">Ver tudo no Instagram: <b>@prosapublicajatai</b></a></p>
     </div>
   </section>
+  <div class="wrap"><aside class="slot" data-slot="cortes" aria-label="Espaço de apoio"></aside></div>
+
+  <section class="block apoio" id="anuncie">
+    <div class="wrap apoio-grid">
+      <div>
+        <p class="eyebrow">Apoie e divulgue</p>
+        <h2>Sua marca na conversa da cidade.</h2>
+        <p class="intro">O Prosa é feito em Jataí, para Jataí, de segunda a sexta. Comércios, profissionais e instituições da cidade podem estar ao lado do programa e falar com quem acompanha o que acontece por aqui.</p>
+        <p class="nota">O apoio não compra pauta: a linha editorial e a fiscalização seguem independentes.</p>
+        <a class="btn" id="apoioBtn" href="https://wa.me/5564992841210?text=Ol%C3%A1!%20Quero%20saber%20como%20divulgar%20minha%20marca%20no%20Prosa%20P%C3%BAblica." target="_blank" rel="noopener" style="text-decoration:none">Conversar pelo WhatsApp</a>
+      </div>
+      <ul class="formas">
+        <li><b>Na rádio</b><span>Chamadas e menção de apoio durante o programa, das 16h às 18h.</span></li>
+        <li><b>Num quadro</b><span>Apresente um quadro fixo, como o Gente de Jataí ou a música da prosa.</span></li>
+        <li><b>No ao vivo</b><span>Sua marca na tela da transmissão no Instagram.</span></li>
+        <li><b>Aqui no site</b><span>Os espaços de apoio desta página, com link para o seu negócio.</span></li>
+      </ul>
+    </div>
+  </section>
 </main>
 
 <footer>
   <div class="wrap">
     <span>Prosa Pública · Jataí, Goiás · Seg a sex, 16h às 18h, na Rádio Jataí Goiás</span>
     <span class="stamp" id="stamp"></span>
-    <a href="https://www.instagram.com/prosapublicajatai/" target="_blank" rel="noopener">@prosapublicajatai no Instagram</a>
+    <span class="fcont"><a href="https://wa.me/5564992841210" target="_blank" rel="noopener">WhatsApp (64) 99284-1210</a> · <a href="https://www.instagram.com/prosapublicajatai/" target="_blank" rel="noopener">@prosapublicajatai</a> · <a href="#anuncie">Anuncie</a></span>
   </div>
 </footer>
 
@@ -385,7 +436,21 @@ footer a{color:var(--ipe)}
     var t=d.toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo',weekday:'long',day:'numeric',month:'long'}); return t; }
   var mais=[];
 
+  function slots(lista){
+    var ap=(lista||[]), i=0;
+    [].forEach.call(document.querySelectorAll('.slot'),function(s){
+      s.innerHTML=''; var x=ap.length?ap[i++%ap.length]:null;
+      if(x&&x.nome){ var a=el('a','marca'); a.href=x.link||'#'; a.target='_blank'; a.rel='noopener';
+        if(x.logo){ var im=el('img'); im.src=x.logo; im.alt=x.nome; a.appendChild(im); }
+        var t=el('div'); t.appendChild(el('small','','Apoio')); t.appendChild(el('b','',x.nome)); if(x.frase) t.appendChild(el('div','',x.frase)); a.appendChild(t); s.appendChild(a); }
+      else { var v=el('a','vago'); v.href='#anuncie';
+        var t=el('span'); t.appendChild(el('b','','Este espaço pode ser da sua marca. ')); t.appendChild(document.createTextNode('Apoie o programa que conta Jataí.'));
+        v.appendChild(t); v.appendChild(el('span','ir','Saiba como →')); s.appendChild(v); }
+    });
+  }
+  slots([]);
   j('dados/config.json').then(function(c){
+    slots(c.apoiadores);
     if(c.aviso){ var a=document.getElementById('aviso'); a.textContent=c.aviso; a.hidden=false; }
   }).catch(function(){});
 
@@ -475,8 +540,10 @@ footer a{color:var(--ipe)}
     e.preventDefault();
     var b=document.getElementById('bairro').value.trim(), a=document.getElementById('assunto').value.trim();
     if(!a){ document.getElementById('assunto').focus(); return; }
-    msg.textContent='Pauta para o Prosa Pública\nBairro: '+(b||'não informado')+'\n\n'+a;
-    out.hidden=false; copy.textContent='Copiar mensagem';
+    var t='Pauta para o Prosa Pública\nBairro: '+(b||'não informado')+'\n\n'+a;
+    msg.textContent=t; out.hidden=false; copy.textContent='Copiar mensagem';
+    var w=window.open('https://wa.me/5564992841210?text='+encodeURIComponent(t),'_blank');
+    if(!w){ var l=document.createElement('a'); l.href='https://wa.me/5564992841210?text='+encodeURIComponent(t); l.target='_blank'; l.rel='noopener'; document.body.appendChild(l); l.click(); l.remove(); }
   });
   copy.addEventListener('click', function(){
     var t=msg.textContent;

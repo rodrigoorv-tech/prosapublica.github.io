@@ -1,4 +1,6 @@
 {
   "youtube_canal": "@ProsaPublica",
-  "aviso": ""
+  "aviso": "",
+  "apoiadores": [],
+  "_apoiadores_formato": "lista de {nome, frase, link, logo} — logo é um arquivo em media/ (ex.: media/apoio-loja.png)"
 }
