@@ -1,1 +1,36 @@
-{"programas":[],"proximo":null}
+{
+  "atualizado": "2026-12-11T11:59:32-03:00",
+  "proximo": null,
+  "programas": [
+    {
+      "data": "2026-12-09",
+      "titulo": "Gente de Jataí com Viny: a pré-Bienal da juventude e a troca do casarão",
+      "convidado": "Viny, estudante de Geografia da UFJ e militante da UJS"
+    },
+    {
+      "data": "2026-12-08",
+      "titulo": "Gente de Jataí com Nelson Antônio, o Prefeito João de Barro",
+      "convidado": "Nelson Antônio da Silva, ex-prefeito de Jataí e ex-deputado estadual"
+    },
+    {
+      "data": "2026-12-04",
+      "titulo": "Gente de Jataí com Arabella Gomorra: arte drag e saúde mental LGBT",
+      "convidado": "Arabella Gomorra, drag queen e psicóloga, com participação de Céu Santos"
+    },
+    {
+      "data": "2026-12-03",
+      "titulo": "Especial causa animal: o abrigo que fechou e a Teoria do Elo",
+      "convidado": "Alessandra, da Adote Animais, e a professora Sirlene Fideles, da UFJ"
+    },
+    {
+      "data": "2026-12-02",
+      "titulo": "Soraia Rodrigues: da sala de aula à Câmara e à rádio",
+      "convidado": "Soraia Rodrigues, professora da UFJ e ex-vereadora de Jataí"
+    },
+    {
+      "data": "2026-12-01",
+      "titulo": "Especial 22º Salão Nacional de Arte e Dia Mundial de Luta contra a Aids",
+      "convidado": "Luciana Martini, curadora do 22º Salão Nacional de Arte"
+    }
+  ]
+}
