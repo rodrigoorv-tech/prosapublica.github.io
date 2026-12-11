@@ -2,7 +2,7 @@ name: Atualizar vídeos do YouTube
 
 on:
   schedule:
-    - cron: "17 * * * *"   # a cada hora
+    - cron: "0 21 * * *"   # todo dia às 18h (horário de Brasília)
   workflow_dispatch:
   push:
     paths: ["dados/config.json"]
