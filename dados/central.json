@@ -1,7 +1,12 @@
 {
-  "atualizado": "2026-12-11T11:59:32-03:00",
+  "atualizado": "2026-12-15T18:15:00-03:00",
   "proximo": null,
   "programas": [
+    {
+      "data": "2026-12-15",
+      "titulo": "Prosa Especial com Delúbio Soares e o dinheiro do Natal Encantado",
+      "convidado": "Delúbio Soares, professor e ex-tesoureiro nacional do PT"
+    },
     {
       "data": "2026-12-09",
       "titulo": "Gente de Jataí com Viny: a pré-Bienal da juventude e a troca do casarão",
@@ -26,11 +31,6 @@
       "data": "2026-12-02",
       "titulo": "Soraia Rodrigues: da sala de aula à Câmara e à rádio",
       "convidado": "Soraia Rodrigues, professora da UFJ e ex-vereadora de Jataí"
-    },
-    {
-      "data": "2026-12-01",
-      "titulo": "Especial 22º Salão Nacional de Arte e Dia Mundial de Luta contra a Aids",
-      "convidado": "Luciana Martini, curadora do 22º Salão Nacional de Arte"
     }
   ]
 }
