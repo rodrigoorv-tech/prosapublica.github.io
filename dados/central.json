@@ -1,6 +1,10 @@
 {
-  "atualizado": "2026-12-15T18:15:00-03:00",
-  "proximo": null,
+  "atualizado": "2026-12-15T19:20:00-03:00",
+  "proximo": {
+    "data": "2026-12-16",
+    "titulo": "Gente de Jataí com a Professora Socorro: educação antirracista e sala de aula",
+    "convidado": "Professora Socorro, pedagoga e professora das séries iniciais da rede pública"
+  },
   "programas": [
     {
       "data": "2026-12-15",
