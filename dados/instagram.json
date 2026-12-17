@@ -1,6 +1,18 @@
 {
-  "atualizado": "2026-12-12T18:10:00-03:00",
+  "atualizado": "2026-12-17T18:15:00-03:00",
   "posts": [
+    {
+      "link": "https://www.instagram.com/reel/DhEE6UQSvZg/",
+      "quadro": "Prosa Pública",
+      "titulo": "Quantos neuropediatras atendem a rede pública de Jataí?",
+      "resumo": "Professora Socorro, pedagoga"
+    },
+    {
+      "link": "https://www.instagram.com/reel/DhC9ZdwSWvW/",
+      "quadro": "Gente de Jataí",
+      "titulo": "Da faxina na casa do juiz à sala de aula",
+      "resumo": "Professora Socorro e o caminho até a Pedagogia"
+    },
     {
       "link": "https://www.instagram.com/reel/Dg3Fd8Ay8vh/",
       "quadro": "Prosa Pública",
@@ -24,18 +36,6 @@
       "quadro": "Gente de Jataí",
       "titulo": "Por que estudante larga a faculdade em Jataí?",
       "resumo": "Viny, estudante de Geografia da UFJ"
-    },
-    {
-      "link": "https://www.instagram.com/reel/DgxYCbhxK1q/",
-      "quadro": "Gente de Jataí",
-      "titulo": "“Ou vende para o município, ou vou desapropriar.”",
-      "resumo": "Nelson Antônio e a chegada da Nestlé"
-    },
-    {
-      "link": "https://www.instagram.com/reel/Dgw8_GPyTvy/",
-      "quadro": "Prosa Pública",
-      "titulo": "Comprado por R$ 160 mil, avaliado em R$ 1,2 milhão",
-      "resumo": "O casarão da Praça da Maromba"
     }
   ]
 }
