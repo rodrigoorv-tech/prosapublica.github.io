@@ -3,6 +3,13 @@
   "canal": "@ProsaPublica",
   "videos": [
     {
+      "id": "8eA7yLCaecw",
+      "titulo": "Professora Socorro: a estante do juiz, a alfabetização e a educação antirracista | Prosa Pública",
+      "publicado": "2026-12-17T12:38:57+00:00",
+      "link": "https://www.youtube.com/watch?v=8eA7yLCaecw",
+      "short": false
+    },
+    {
       "id": "sNqUOt5uSa4",
       "titulo": "\"Quem não tinha medo, morreu\": Delúbio Soares, da ditadura aos 20 anos de processos | Prosa Pública",
       "publicado": "2026-12-15T21:07:49+00:00",
@@ -80,5 +87,5 @@
       "short": false
     }
   ],
-  "atualizado": "2026-12-15T22:22:05+00:00"
+  "atualizado": "2026-12-18T00:12:31+00:00"
 }
