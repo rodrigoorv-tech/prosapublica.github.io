@@ -493,7 +493,7 @@ footer a{color:var(--ipe)}
       b.appendChild(img); b.appendChild(pl); b.addEventListener('click',function(){ mostra(x,true); }); fr.appendChild(b);
     }
     mostra(v[0],false);
-    v.slice(1,9).forEach(function(x){
+    v.slice(1).forEach(function(x){
       var b=el('button'); b.type='button';
       var img=el('img'); img.loading='lazy'; img.alt=''; img.src='https://i.ytimg.com/vi/'+x.id+'/mqdefault.jpg';
       b.appendChild(img); b.appendChild(el('span','',limpa(x.titulo))); b.appendChild(el('small','',dataBR(x.publicado)));

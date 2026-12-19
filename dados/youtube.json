@@ -10,13 +10,6 @@
       "short": false
     },
     {
-      "id": "RrapJhLbw9k",
-      "titulo": "Transmissão ao vivo de Prosa Pública",
-      "publicado": "2026-12-18T18:32:18+00:00",
-      "link": "https://www.youtube.com/watch?v=RrapJhLbw9k",
-      "short": false
-    },
-    {
       "id": "8eA7yLCaecw",
       "titulo": "Professora Socorro: a estante do juiz, a alfabetização e a educação antirracista | Prosa Pública",
       "publicado": "2026-12-17T12:38:57+00:00",
@@ -87,5 +80,8 @@
       "short": false
     }
   ],
-  "atualizado": "2026-12-19T00:06:44+00:00"
+  "atualizado": "2026-12-19T00:06:44+00:00",
+  "excluidos": [
+    "RrapJhLbw9k"
+  ]
 }
