@@ -26,6 +26,7 @@ PASTA = "programas"
 FISC = "dados/fiscalizacao.json"
 KIT = "dados/midiakit.json"
 GA = "G-BEKKZ7PJBT"
+CANAL = "https://whatsapp.com/channel/0029Vb9p6kCJENxznOWoCd0M"
 BRT = timezone(timedelta(hours=-3))
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho",
          "agosto", "setembro", "outubro", "novembro", "dezembro"]
@@ -117,6 +118,7 @@ h2{font-size:clamp(1.4rem,3vw,1.9rem);font-weight:800;margin-top:56px}
 .lista small{color:var(--muted)}
 .apoio{margin-top:56px;background:var(--surface);border-radius:20px;padding:24px}
 .apoio p{margin:8px 0 0;color:var(--muted)}
+.canal-wa{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;background:#25D366;color:#0B2E1C;font-weight:600;text-decoration:none;margin-top:14px}
 .pautas{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:16px}
 .pautas a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:18px;padding:20px}
 .pautas a:hover{border-color:var(--muted)}
@@ -183,7 +185,7 @@ def cabeca(titulo, descricao, url, imagem, img_w, img_h, tipo="website", extra="
 
 RODAPE = """<footer><div class="wrap">
   <span>Prosa Pública · Jataí, Goiás · Seg a sex, 16h às 18h, na Rádio Jataí Goiás</span>
-  <span><a href="https://wa.me/5564992841210" target="_blank" rel="noopener">WhatsApp (64) 99284-1210</a> · <a href="https://www.instagram.com/prosapublica/" target="_blank" rel="noopener">@prosapublica</a> · <a href="https://www.youtube.com/@ProsaPublica" target="_blank" rel="noopener">YouTube</a></span>
+  <span><a href="https://whatsapp.com/channel/0029Vb9p6kCJENxznOWoCd0M" target="_blank" rel="noopener">Canal no WhatsApp</a> · <a href="https://wa.me/5564992841210" target="_blank" rel="noopener">WhatsApp (64) 99284-1210</a> · <a href="https://www.instagram.com/prosapublica/" target="_blank" rel="noopener">@prosapublica</a> · <a href="https://www.youtube.com/@ProsaPublica" target="_blank" rel="noopener">YouTube</a></span>
 </div></footer>
 </body>
 </html>
@@ -228,11 +230,12 @@ def pagina_entrevista(v, slugs, resumos, outros):
   </div>
   <aside class="apoio" aria-label="Apoie o programa">
     <b>Tem um assunto da cidade que precisa de resposta?</b>
-    <p>Mande sua pauta para o Prosa pelo <a href="https://wa.me/5564992841210" target="_blank" rel="noopener">WhatsApp</a>. Comércios e instituições de Jataí também podem <a href="/#anuncie">apoiar o programa</a>.</p>
+    <p>Mande sua pauta para o Prosa pelo <a href="https://wa.me/5564992841210" target="_blank" rel="noopener">WhatsApp</a>. Comércios e instituições de Jataí também podem <a href="/midia-kit/">apoiar o programa</a>.</p>
+    <a class="canal-wa" href="{canal}" target="_blank" rel="noopener">Siga o Prosa no WhatsApp</a>
   </aside>
   {mais}
 </article></main>
-""".format(t=e(titulo), iso=e(v.get("publicado", "")), d=e(data_br(v.get("publicado"))), id=e(v["id"]),
+""".format(canal=e(CANAL), t=e(titulo), iso=e(v.get("publicado", "")), d=e(data_br(v.get("publicado"))), id=e(v["id"]),
            texto=paragrafos(texto) or "<p>Entrevista completa do Prosa Pública, o programa sobre Jataí que vai ao ar de segunda a sexta, das 16h às 18h, na Rádio Jataí Goiás.</p>",
            zap=e(compartilhar),
            mais=('<h2>Mais entrevistas</h2>\n<ul class="lista">%s</ul>\n<p class="acoes"><a class="btn ghost" href="/programas/">Todas as entrevistas</a></p>'
@@ -295,10 +298,11 @@ def pagina_pauta(p, todas):
   <aside class="apoio" aria-label="Mande sua pauta">
     <b>Viu algo que precisa ser conferido?</b>
     <p>Mande sua pauta para o Prosa pelo <a href="https://wa.me/5564992841210" target="_blank" rel="noopener">WhatsApp</a>. A gente lê os documentos e leva ao ar.</p>
+    <a class="canal-wa" href="{canal}" target="_blank" rel="noopener">Siga o Prosa no WhatsApp</a>
   </aside>
   {mais}
 </article></main>
-""".format(tema=e(p.get("tema")), t=e(p["titulo"]), resumo=e(p.get("resumo")),
+""".format(canal=e(CANAL), tema=e(p.get("tema")), t=e(p["titulo"]), resumo=e(p.get("resumo")),
            sit='<p class="situacao"><b>Situação:</b> %s</p>' % e(p["situacao"]) if p.get("situacao") else "",
            docs='<ul class="docs">%s</ul>' % "".join(item_doc(d) for d in docs) if docs else '<p class="data">Os documentos desta pauta ainda vão ser listados aqui.</p>',
            encs='<ul class="encs">%s</ul>' % "".join(item_enc(x) for x in encs) if encs else ('<p class="data">Os encaminhamentos desta pauta ainda vão ser listados aqui.</p>' if p.get("encaminhamentos") else '<p class="data">Nenhum encaminhamento registrado até agora.</p>'),
