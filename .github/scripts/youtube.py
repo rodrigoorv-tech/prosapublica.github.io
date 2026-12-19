@@ -159,12 +159,13 @@ def ids_aba_videos(cid):
 
 def rss(cid):
     xml = get("https://www.youtube.com/feeds/videos.xml?channel_id=" + cid)
-    ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
+    ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015", "media": "http://search.yahoo.com/mrss/"}
     out = {}
     for e in ET.fromstring(xml).findall("a:entry", ns):
         vid = e.findtext("yt:videoId", namespaces=ns)
         link = e.find("a:link", ns).get("href")
-        out[vid] = {"titulo": e.findtext("a:title", namespaces=ns), "publicado": e.findtext("a:published", namespaces=ns), "short": "/shorts/" in link}
+        out[vid] = {"titulo": e.findtext("a:title", namespaces=ns), "publicado": e.findtext("a:published", namespaces=ns), "short": "/shorts/" in link,
+                    "descricao": (e.findtext("media:group/media:description", namespaces=ns) or "").strip()}
     return out
 
 
@@ -184,6 +185,7 @@ def detalhes(vid):
         "publicado": data,
         "canal": vd.get("channelId") or mf.get("externalChannelId"),
         "ao_vivo": bool(vd.get("isLiveContent") or vd.get("isLive") or vd.get("isUpcoming")),
+        "descricao": (vd.get("shortDescription") or "").strip(),
     }
 
 
@@ -239,6 +241,7 @@ def main():
                 "publicado": f.get("publicado") or s.get("publicado") or data_aproximada(t.get("ha")),
                 "link": "https://www.youtube.com/watch?v=" + vid,
                 "short": False,
+                "descricao": f.get("descricao") or s.get("descricao") or "",
             })
         for vid in feed:
             if vid not in aba and not feed[vid].get("short"):
@@ -255,6 +258,8 @@ def main():
                 v = dict(s)
                 if f.get("titulo"):
                     v["titulo"] = f["titulo"]
+                if f.get("descricao"):
+                    v["descricao"] = f["descricao"]
                 videos.append(v)
                 continue
             try:
@@ -269,7 +274,23 @@ def main():
                 excluidos.add(vid)
                 continue
             videos.append({"id": vid, "titulo": f.get("titulo") or d["titulo"] or "", "publicado": f.get("publicado") or d["publicado"] or "",
-                           "link": "https://www.youtube.com/watch?v=" + vid, "short": False})
+                           "link": "https://www.youtube.com/watch?v=" + vid, "short": False,
+                           "descricao": f.get("descricao") or d.get("descricao") or ""})
+
+    # A descrição vira o texto da página de cada entrevista. O RSS só traz os 15 mais
+    # recentes; para os mais antigos, abre a página do vídeo (poucos por vez).
+    buscas = 0
+    for v in videos:
+        if v.get("descricao") or buscas >= 15:
+            continue
+        buscas += 1
+        try:
+            d = detalhes(v["id"])
+        except Exception as e:
+            print("Falha ao ler a descrição de", v["id"], e)
+            continue
+        if d and d.get("descricao"):
+            v["descricao"] = d["descricao"]
 
     videos.sort(key=quando, reverse=True)
     novo = {"canal_id": cid, "canal": canal, "videos": videos, "excluidos": sorted(excluidos)}
