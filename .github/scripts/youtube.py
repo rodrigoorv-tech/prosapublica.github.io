@@ -8,8 +8,9 @@ Como monta a lista (sem chave de API):
    enviados. Transmissões ao vivo ficam na aba "Ao vivo" e Shorts na aba "Shorts".
 2. Junta com o feed RSS do canal (que só traz os 15 mais recentes) e com a lista
    já salva, para nada sumir se o YouTube mudar a página.
-3. Abre uma vez a página de cada vídeo novo para conferir a data, se é do canal e
-   se não é transmissão ao vivo. Ao vivo e Shorts ficam de fora.
+3. A aba Vídeos decide o que entra; a data vem do RSS ou da lista salva (para vídeos
+   antigos, da indicação "há X semanas" da própria aba). Se a aba não puder ser lida,
+   usa RSS + lista salva e confere cada vídeo novo na página dele.
 """
 import json, re, urllib.request, xml.etree.ElementTree as ET
 from datetime import datetime, timezone
@@ -60,22 +61,68 @@ def channel_id(canal):
     raise SystemExit("Não achei o ID do canal para " + canal)
 
 
-def walk(o, ids, tokens):
+def texto(o):
+    if isinstance(o, dict):
+        if "simpleText" in o:
+            return o["simpleText"]
+        if "runs" in o:
+            return "".join(r.get("text", "") for r in o["runs"])
+        if "content" in o and isinstance(o["content"], str):
+            return o["content"]
+    return ""
+
+
+def todos_textos(o, out):
+    if isinstance(o, dict):
+        for k, v in o.items():
+            if k in ("content", "simpleText", "text") and isinstance(v, str):
+                out.append(v)
+            else:
+                todos_textos(v, out)
+    elif isinstance(o, list):
+        for v in o:
+            todos_textos(v, out)
+    return out
+
+
+RELATIVO = re.compile(r"(\d+)\s*(segundo|minuto|hora|dia|semana|m[eê]s|meses|ano|second|minute|hour|day|week|month|year)", re.I)
+
+
+def walk(o, ids, tokens, info=None):
+    if info is None:
+        info = {}
     if isinstance(o, dict):
         vr = o.get("videoRenderer") or o.get("gridVideoRenderer")
         if isinstance(vr, dict) and vr.get("videoId"):
             ids.append(vr["videoId"])
+            info.setdefault(vr["videoId"], {"titulo": texto(vr.get("title")), "ha": texto(vr.get("publishedTimeText"))})
         lv = o.get("lockupViewModel")
         if isinstance(lv, dict) and lv.get("contentId") and "VIDEO" in str(lv.get("contentType", "VIDEO")):
             ids.append(lv["contentId"])
+            md = (lv.get("metadata") or {}).get("lockupMetadataViewModel") or {}
+            ha = next((t for t in todos_textos(md.get("metadata"), []) if RELATIVO.search(t)), "")
+            info.setdefault(lv["contentId"], {"titulo": texto(md.get("title")), "ha": ha})
         cc = o.get("continuationCommand")
         if isinstance(cc, dict) and cc.get("token"):
             tokens.append(cc["token"])
         for v in o.values():
-            walk(v, ids, tokens)
+            walk(v, ids, tokens, info)
     elif isinstance(o, list):
         for v in o:
-            walk(v, ids, tokens)
+            walk(v, ids, tokens, info)
+    return info
+
+
+def data_aproximada(ha):
+    """Converte "há 3 semanas" / "3 weeks ago" numa data aproximada."""
+    from datetime import timedelta
+    m = RELATIVO.search(ha or "")
+    if not m:
+        return ""
+    n, u = int(m.group(1)), m.group(2).lower()
+    dias = {"seg": 0, "sec": 0, "min": 0, "hor": 0, "hou": 0, "dia": 1, "day": 1, "sem": 7, "wee": 7, "mês": 30, "mes": 30, "mon": 30, "ano": 365, "yea": 365}[u[:3]]
+    d = datetime.now(timezone.utc) - timedelta(days=n * dias)
+    return d.replace(hour=12, minute=0, second=0, microsecond=0).isoformat()
 
 
 def ids_aba_videos(cid):
@@ -83,11 +130,11 @@ def ids_aba_videos(cid):
     html = get("https://www.youtube.com/channel/%s/videos" % cid)
     data = json_after(html, "var ytInitialData =") or json_after(html, "ytInitialData =")
     if not data:
-        return []
+        return [], {}
     m = re.search(r'"INNERTUBE_CLIENT_VERSION":"([^"]+)"', html)
     versao = m.group(1) if m else "2.20241201.00.00"
     ids, tokens = [], []
-    walk(data, ids, tokens)
+    info = walk(data, ids, tokens)
     usados = set()
     for _ in range(20):
         tokens = [t for t in tokens if t not in usados]
@@ -102,12 +149,12 @@ def ids_aba_videos(cid):
             print("Falha ao ler mais vídeos:", e)
             break
         tokens = []
-        walk(r, ids, tokens)
+        walk(r, ids, tokens, info)
     out = []
     for i in ids:
         if i not in out:
             out.append(i)
-    return out
+    return out, info
 
 
 def rss(cid):
@@ -165,59 +212,64 @@ def main():
     excluidos = set(antigo.get("excluidos", []))  # transmissões ao vivo já conferidas
 
     try:
-        aba = ids_aba_videos(cid)
+        aba, info = ids_aba_videos(cid)
     except Exception as e:
         print("Não consegui ler a aba Vídeos:", e)
-        aba = []
+        aba, info = [], {}
     print("Aba Vídeos:", len(aba), "vídeos")
     try:
         feed = rss(cid)
     except Exception as e:
         print("Não consegui ler o RSS:", e)
         feed = {}
-
-    candidatos = []
-    for vid in aba + list(feed) + list(salvos):
-        if vid not in candidatos:
-            candidatos.append(vid)
+    print("RSS:", len(feed), "itens; salvos:", len(salvos))
 
     videos = []
-    for vid in candidatos[:MAX_VIDEOS]:
-        if vid in excluidos:
-            continue
-        f = feed.get(vid, {})
-        if f.get("short"):
-            continue
-        s = salvos.get(vid)
-        if s and s.get("conferido"):
-            v = dict(s)
-            if f.get("titulo"):
-                v["titulo"] = f["titulo"]
-            videos.append(v)
-            continue
-        try:
-            d = detalhes(vid)
-        except Exception as e:
-            print("Falha ao abrir", vid, e)
-            d = None
-        if d is None:
+    if aba:
+        # A aba Vídeos só tem os vídeos enviados: ao vivo e Shorts ficam em outras abas.
+        for vid in aba[:MAX_VIDEOS]:
+            if vid in excluidos:
+                continue
+            f, s, t = feed.get(vid, {}), salvos.get(vid, {}), info.get(vid, {})
+            if f.get("short"):
+                continue
+            videos.append({
+                "id": vid,
+                "titulo": f.get("titulo") or t.get("titulo") or s.get("titulo") or "",
+                "publicado": f.get("publicado") or s.get("publicado") or data_aproximada(t.get("ha")),
+                "link": "https://www.youtube.com/watch?v=" + vid,
+                "short": False,
+            })
+        for vid in feed:
+            if vid not in aba and not feed[vid].get("short"):
+                print("Fora da lista (não está na aba Vídeos, ex.: transmissão ao vivo):", vid, feed[vid]["titulo"])
+    else:
+        # Sem a aba: junta RSS e lista salva, conferindo cada vídeo novo na página dele.
+        for vid in list(dict.fromkeys(list(feed) + list(salvos)))[:MAX_VIDEOS]:
+            if vid in excluidos:
+                continue
+            f, s = feed.get(vid, {}), salvos.get(vid)
+            if f.get("short"):
+                continue
             if s:
-                videos.append(s)  # não deu para conferir agora: fica como estava
-            continue
-        if d["canal"] and d["canal"] != cid:
-            continue
-        if d["ao_vivo"]:
-            print("Fora da lista (transmissão ao vivo):", vid, d["titulo"])
-            excluidos.add(vid)
-            continue
-        videos.append({
-            "id": vid,
-            "titulo": f.get("titulo") or d["titulo"] or (s or {}).get("titulo") or "",
-            "publicado": f.get("publicado") or d["publicado"] or (s or {}).get("publicado") or "",
-            "link": "https://www.youtube.com/watch?v=" + vid,
-            "short": False,
-            "conferido": True,
-        })
+                v = dict(s)
+                if f.get("titulo"):
+                    v["titulo"] = f["titulo"]
+                videos.append(v)
+                continue
+            try:
+                d = detalhes(vid)
+            except Exception as e:
+                print("Falha ao abrir", vid, e)
+                d = None
+            if d is None or (d["canal"] and d["canal"] != cid):
+                continue
+            if d["ao_vivo"]:
+                print("Fora da lista (transmissão ao vivo):", vid, d["titulo"])
+                excluidos.add(vid)
+                continue
+            videos.append({"id": vid, "titulo": f.get("titulo") or d["titulo"] or "", "publicado": f.get("publicado") or d["publicado"] or "",
+                           "link": "https://www.youtube.com/watch?v=" + vid, "short": False})
 
     videos.sort(key=quando, reverse=True)
     novo = {"canal_id": cid, "canal": canal, "videos": videos, "excluidos": sorted(excluidos)}
