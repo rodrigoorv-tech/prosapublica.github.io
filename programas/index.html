@@ -59,6 +59,28 @@ h2{font-size:clamp(1.4rem,3vw,1.9rem);font-weight:800;margin-top:56px}
 .lista small{color:var(--muted)}
 .apoio{margin-top:56px;background:var(--surface);border-radius:20px;padding:24px}
 .apoio p{margin:8px 0 0;color:var(--muted)}
+.pautas{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:16px}
+.pautas a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:18px;padding:20px}
+.pautas a:hover{border-color:var(--muted)}
+.pautas b{display:block;font-family:var(--display);font-size:1.3rem;line-height:1.15}
+.pautas p{margin:8px 0 0;color:var(--muted)}
+.tag{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--ipe);color:var(--cerrado);padding:4px 10px;border-radius:999px}
+.situacao{margin-top:20px;background:var(--surface);border-radius:14px;padding:14px 18px}
+.docs,.encs{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
+.docs li,.encs li{border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.docs b,.encs b{display:block;line-height:1.3}
+.docs small,.encs small{display:block;color:var(--muted);margin-top:4px}
+.encs dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:10px 0 0}
+.encs dt{color:var(--muted)}.encs dd{margin:0}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;margin-top:28px}
+.nums div{background:var(--cerrado);color:#fff;border-radius:18px;padding:20px}
+.nums strong{display:block;font-family:var(--display);font-size:2rem;color:var(--ipe);line-height:1.05}
+.nums span{display:block;margin-top:6px;color:var(--on-dark-muted)}
+.pacotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:28px}
+.pacotes article{border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.pacotes h3{font-family:var(--display);font-size:1.3rem;margin:0}
+.pacotes .valor{font-weight:600}
+.pacotes ul{margin:0;padding-left:1.1em;color:var(--muted)}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
 footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:8px 20px}
 </style>
@@ -67,7 +89,7 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:8px 20px}
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="/">Prosa<span>Pública</span></a>
-  <nav aria-label="Principal"><a href="/">Ouvir ao vivo</a><a href="/programas/">Entrevistas</a><a href="/#pauta">Mande sua pauta</a><a href="/#anuncie">Anuncie</a></nav>
+  <nav aria-label="Principal"><a href="/">Ouvir ao vivo</a><a href="/programas/">Entrevistas</a><a href="/fiscalizacao/">Fiscalização</a><a href="/#pauta">Mande sua pauta</a><a href="/midia-kit/">Anuncie</a></nav>
 </div></header>
 <main><div class="wrap">
   <p class="eyebrow">Assista</p>

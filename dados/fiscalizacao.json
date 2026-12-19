@@ -1,0 +1,134 @@
+{
+  "_como_usar": "Cada pauta vira uma página em /fiscalizacao/<id>/. Para esconder uma pauta inteira, ponha \"publicar\": false nela. Para esconder só um encaminhamento, ponha \"publicar\": false nele. Campos vazios (\"\") não aparecem no site. Não ponha CPF, endereço ou outro dado pessoal de ninguém. Atenção: este arquivo fica público no GitHub, mesmo o que estiver com \"publicar\": false. Não ponha aqui nada que ainda não possa ser público.",
+  "atualizado": "2026-12-19",
+  "pautas": [
+    {
+      "id": "auxilio-saude-dos-vereadores",
+      "publicar": true,
+      "titulo": "O auxílio-saúde de R$ 3 mil dos vereadores",
+      "tema": "Câmara de Jataí",
+      "resumo": "O PLOL 54/2026 cria um auxílio-saúde de R$ 3.000 por mês para cada vereador e de R$ 800 para os servidores da Câmara. O projeto foi protocolado às 11h56 de 18/12/2026 e aprovado em duas votações, às 12h32 e às 12h34, por 9 a 0, em sessões extraordinárias. Pelo parecer contábil da própria Câmara, a despesa é de R$ 1,47 milhão por ano em 2027 e 2028 e de R$ 1,73 milhão em 2029, quando Jataí passa a ter 17 vereadores. O orçamento de 2027 prevê R$ 50 mil para isso.",
+      "situacao": "Aprovado pela Câmara. Aguarda sanção ou veto do Prefeito.",
+      "documentos": [
+        {
+          "nome": "Projeto de Lei Ordinária do Legislativo nº 54/2026, com a justificativa",
+          "orgao": "Câmara Municipal de Jataí",
+          "data": "2026-12-18",
+          "onde": "Portal da Câmara",
+          "link": "https://www.jatai.go.leg.br/"
+        },
+        {
+          "nome": "Parecer contábil sobre o impacto do auxílio",
+          "orgao": "Câmara Municipal de Jataí",
+          "data": "2026-12-14",
+          "onde": "Anexo do projeto, no portal da Câmara",
+          "link": "https://www.jatai.go.leg.br/"
+        },
+        {
+          "nome": "Resolução Normativa TCMGO nº 7/2026",
+          "orgao": "Tribunal de Contas dos Municípios de Goiás",
+          "data": "",
+          "onde": "Site do TCM-GO",
+          "link": "https://www.tcm.go.gov.br/"
+        }
+      ],
+      "encaminhamentos": [
+        {
+          "publicar": true,
+          "tipo": "Representação pedindo veto da parcela dos vereadores",
+          "orgao": "Prefeito de Jataí, com cópia à Procuradoria-Geral do Município",
+          "numero": "",
+          "data": "2026-12-18",
+          "autor": "Rodrigo de Lima Paiva, como cidadão",
+          "situacao": "Enviada. Sem resposta até agora."
+        }
+      ]
+    },
+    {
+      "id": "permuta-do-casarao",
+      "publicar": true,
+      "titulo": "A troca do casarão histórico com a FGI",
+      "tema": "Patrimônio público",
+      "resumo": "O PLOE 81/2026, enviado pela Prefeitura, autoriza a permuta do casarão histórico do município com a empresa FGI. A Câmara aprovou o projeto em segundo turno em dezembro de 2026.",
+      "situacao": "Aprovado pela Câmara.",
+      "documentos": [
+        {
+          "nome": "Projeto de Lei Ordinária do Executivo nº 81/2026",
+          "orgao": "Câmara Municipal de Jataí",
+          "data": "",
+          "onde": "Portal da Câmara",
+          "link": "https://www.jatai.go.leg.br/"
+        }
+      ],
+      "encaminhamentos": []
+    },
+    {
+      "id": "concurso-da-camara",
+      "publicar": true,
+      "titulo": "O primeiro concurso da Câmara desde 2007",
+      "tema": "Câmara de Jataí",
+      "resumo": "A Câmara de Jataí abriu seu primeiro concurso desde 2007, com 7 vagas imediatas e 40 de cadastro reserva. Na folha de novembro de 2026, a Casa tinha 84 servidores comissionados, que custam R$ 760,9 mil por mês, e 25 concursados, que custam R$ 307,4 mil. O edital prevê salário de R$ 1.621 para almoxarife, abaixo do salário mínimo de R$ 1.743 que vale a partir de janeiro de 2027, e nenhuma vaga imediata para pessoas com deficiência. A banca é o Instituto Consulpam, contratado por R$ 221.500.",
+      "situacao": "Edital publicado.",
+      "documentos": [
+        {
+          "nome": "Edital do concurso público da Câmara",
+          "orgao": "Câmara Municipal de Jataí",
+          "data": "",
+          "onde": "Portal da Câmara",
+          "link": "https://www.jatai.go.leg.br/"
+        },
+        {
+          "nome": "Folha de pagamento de novembro de 2026",
+          "orgao": "Câmara Municipal de Jataí",
+          "data": "",
+          "onde": "Portal da Transparência da Câmara",
+          "link": "https://www.jatai.go.leg.br/"
+        },
+        {
+          "nome": "Contrato nº 23/2026 com o Instituto Consulpam, de R$ 221.500,00, vigente até 29/11/2027",
+          "orgao": "Câmara Municipal de Jataí",
+          "data": "2026-11-30",
+          "onde": "Portal da Transparência da Câmara",
+          "link": "https://www.jatai.go.leg.br/"
+        }
+      ],
+      "encaminhamentos": []
+    },
+    {
+      "id": "contrato-da-eco-x",
+      "publicar": true,
+      "titulo": "Os pagamentos à ECO-X na Saúde",
+      "tema": "Saúde",
+      "resumo": "Pelo Portal da Transparência, o Fundo Municipal de Saúde pagou R$ 1,54 milhão à ECO-X de abril a novembro de 2026, e havia cerca de R$ 522 mil liquidados e ainda não pagos. A empresa ainda não aparece na lista de sanções do portal.",
+      "situacao": "",
+      "documentos": [
+        {
+          "nome": "Pagamentos do Fundo Municipal de Saúde à ECO-X",
+          "orgao": "Prefeitura de Jataí",
+          "data": "",
+          "onde": "Portal da Transparência da Prefeitura, com o órgão Fundo Municipal de Saúde selecionado",
+          "link": ""
+        }
+      ],
+      "encaminhamentos": []
+    },
+    {
+      "id": "flores-da-vertice",
+      "publicar": true,
+      "titulo": "Os 296 arranjos de flores da Assistência Social",
+      "tema": "Assistência Social",
+      "resumo": "O Contrato nº 28/2026 do Fundo Municipal de Assistência Social com a Vértice Eventos Ltda, assinado em 19/11/2026, soma R$ 126.544,00. O item 1 prevê 296 arranjos de flores para mesa de honra a R$ 242 cada, R$ 71.632,00 no total.",
+      "situacao": "Contrato assinado.",
+      "documentos": [
+        {
+          "nome": "Contrato nº 28/2026, Fundo Municipal de Assistência Social e Vértice Eventos Ltda",
+          "orgao": "Prefeitura de Jataí",
+          "data": "2026-11-19",
+          "onde": "Portal Nacional de Contratações Públicas (PNCP)",
+          "link": "https://pncp.gov.br/app/contratos/13843029000187/2026/60"
+        }
+      ],
+      "encaminhamentos": []
+    }
+  ]
+}
