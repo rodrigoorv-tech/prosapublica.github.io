@@ -12,7 +12,22 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Prosa Pública: programa sobre Jataí, com gente, música, histórias e a cidade explicada. De segunda a sexta, das 16h às 18h, na Rádio Jataí Goiás.">
-<title>Prosa Pública</title>
+<title>Prosa Pública · o programa sobre Jataí, na Rádio Jataí Goiás</title>
+<link rel="canonical" href="https://prosapublica.com.br/">
+<meta name="theme-color" content="#12372A">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/media/icone-180.png">
+<meta property="og:site_name" content="Prosa Pública">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Prosa Pública · a conversa que Jataí precisa ter">
+<meta property="og:description" content="Gente da cidade, decisões da Câmara e da prefeitura e o dinheiro público explicado. De segunda a sexta, das 16h às 18h, na Rádio Jataí Goiás.">
+<meta property="og:url" content="https://prosapublica.com.br/">
+<meta property="og:image" content="https://prosapublica.com.br/media/og-prosa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"RadioSeries","name":"Prosa Pública","url":"https://prosapublica.com.br/","description":"Programa sobre Jataí, Goiás: gente da cidade, decisões da Câmara e da prefeitura e o dinheiro público explicado. De segunda a sexta, das 16h às 18h, na Rádio Jataí Goiás.","inLanguage":"pt-BR","image":"https://prosapublica.com.br/media/og-prosa.jpg","sameAs":["https://www.instagram.com/prosapublica/","https://www.youtube.com/@ProsaPublica"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Work+Sans:wght@400;500;600&display=swap">
 <style>
@@ -160,6 +175,7 @@ section.tv .wrap{padding-block:clamp(40px,6vw,72px)}
 .feat iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .feat figcaption b{display:block;font-family:var(--display);font-size:clamp(1.25rem,2.6vw,1.75rem);line-height:1.15}
 .feat figcaption small{display:block;color:var(--muted);margin-top:6px}
+.feat figcaption .pag{display:inline-block;margin-top:8px;font-weight:600}
 h3.sub.small{font-size:1.15rem;margin-top:40px}
 .mini{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:16px}
 .mini button{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:8px;min-width:0}
@@ -225,6 +241,7 @@ footer a{color:var(--ipe)}
         <li><a href="#quadros">Quadros</a></li>
         <li><a href="#pauta">Fale com o Prosa</a></li>
         <li><a href="#assista">Cortes</a></li>
+        <li><a href="/programas/">Entrevistas</a></li>
       </ul>
     </nav>
 
@@ -260,10 +277,11 @@ footer a{color:var(--ipe)}
       <h2>A entrevista mais recente.</h2>
       <figure class="feat" id="feat">
         <div class="frame" id="featFrame"></div>
-        <figcaption><b id="featTit"></b><small id="featData"></small></figcaption>
+        <figcaption><b id="featTit"></b><small id="featData"></small><a id="featPag" class="pag" href="/programas/" hidden>Abrir a página da entrevista →</a></figcaption>
       </figure>
       <h3 class="sub small">Entrevistas anteriores</h3>
       <div class="mini" id="miniList"></div>
+      <p class="mais"><a href="/programas/">Todas as entrevistas, com a página de cada uma: <b>ver a lista</b></a></p>
       <p class="mais"><a id="ytMais" href="https://www.youtube.com/@ProsaPublica" target="_blank" rel="noopener">Todas as entrevistas no YouTube: <b>@ProsaPublica</b></a></p>
     </div>
   </section>
@@ -393,7 +411,7 @@ footer a{color:var(--ipe)}
   <div class="wrap">
     <span>Prosa Pública · Jataí, Goiás · Seg a sex, 16h às 18h, na Rádio Jataí Goiás</span>
     <span class="stamp" id="stamp"></span>
-    <span class="fcont"><a href="https://wa.me/5564992841210" target="_blank" rel="noopener">WhatsApp (64) 99284-1210</a> · <a href="https://www.instagram.com/prosapublica/" target="_blank" rel="noopener">@prosapublica</a> · <a href="#anuncie">Anuncie</a></span>
+    <span class="fcont"><a href="https://wa.me/5564992841210" target="_blank" rel="noopener">WhatsApp (64) 99284-1210</a> · <a href="https://www.instagram.com/prosapublica/" target="_blank" rel="noopener">@prosapublica</a> · <a href="/programas/">Entrevistas</a> · <a href="#anuncie">Anuncie</a></span>
   </div>
 </footer>
 
@@ -482,7 +500,12 @@ footer a{color:var(--ipe)}
     var v=(y.videos||[]).filter(function(x){return !x.short}); if(!v.length) return;
     var fr=document.getElementById('featFrame'), tit=document.getElementById('featTit'), dt=document.getElementById('featData'), mini=document.getElementById('miniList');
     function limpa(t){ return t.replace(/\s*\|\s*Prosa Pública\s*$/,''); }
+    var pag=document.getElementById('featPag'), slugs={};
+    j('dados/paginas.json').then(function(m){ slugs=m.slugs||{}; if(atual) liga(atual); }).catch(function(){});
+    var atual=null;
+    function liga(x){ var s=slugs[x.id]; if(s){ pag.href='/programas/'+s+'/'; pag.hidden=false; } else pag.hidden=true; }
     function mostra(x,tocar){
+      atual=x; liga(x);
       tit.textContent=limpa(x.titulo); dt.textContent=dataBR(x.publicado);
       fr.innerHTML='';
       if(tocar){ var i=document.createElement('iframe'); i.src='https://www.youtube-nocookie.com/embed/'+x.id+'?autoplay=1&rel=0'; i.allow='autoplay; encrypted-media; picture-in-picture'; i.allowFullscreen=true; i.title=x.titulo; fr.appendChild(i); return; }
