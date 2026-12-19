@@ -1,0 +1,41 @@
+{
+  "_como_usar": "Esta é a página /midia-kit/. Troque \"Sob consulta\" pelo valor de cada pacote quando quiser mostrar preços. Os números de audiência ficam em \"audiencia\"; o número de entrevistas no YouTube é contado sozinho.",
+  "atualizado": "dezembro de 2026",
+  "audiencia": [
+    {"numero": "4.880", "rotulo": "seguidores no Instagram @prosapublica"},
+    {"numero": "8 a 12 mil", "rotulo": "visualizações nos reels de maior alcance"},
+    {"numero": "10 horas", "rotulo": "de rádio ao vivo por semana, de segunda a sexta, das 16h às 18h, na Rádio Jataí Goiás"}
+  ],
+  "pacotes": [
+    {
+      "nome": "Apoio na rádio",
+      "valor": "Sob consulta",
+      "inclui": [
+        "Chamadas de apoio durante o programa, ao vivo na rádio",
+        "Sua marca na lista de apoiadores do site"
+      ]
+    },
+    {
+      "nome": "Apresenta um quadro",
+      "valor": "Sob consulta",
+      "inclui": [
+        "Sua marca apresenta um quadro fixo, como o Gente de Jataí ou A música da prosa",
+        "Menção na abertura do quadro, na rádio e na transmissão do Instagram",
+        "Sua marca na lista de apoiadores do site"
+      ]
+    },
+    {
+      "nome": "Apoio completo",
+      "valor": "Sob consulta",
+      "inclui": [
+        "Tudo do pacote do quadro",
+        "Sua marca na tela da transmissão ao vivo no Instagram",
+        "Espaço de destaque no site, com link para o seu negócio"
+      ]
+    }
+  ],
+  "regras": [
+    "O apoio não compra pauta: a linha editorial e a fiscalização seguem independentes.",
+    "Quem apoia é identificado como apoiador no ar e no site."
+  ]
+}

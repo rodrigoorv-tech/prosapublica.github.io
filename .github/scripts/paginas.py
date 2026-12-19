@@ -6,6 +6,9 @@ Este script cria páginas prontas em HTML a partir de dados/youtube.json:
 - programas/<nome-da-entrevista>/index.html, uma para cada entrevista do YouTube,
   com o vídeo, a data, o texto da descrição e a imagem de prévia para o WhatsApp;
 - programas/index.html, com todas as entrevistas;
+- fiscalizacao/, com cada pauta fiscalizada, seus documentos e encaminhamentos,
+  a partir de dados/fiscalizacao.json;
+- midia-kit/, a página para quem quer apoiar o programa, a partir de dados/midiakit.json;
 - sitemap.xml e robots.txt, para o Google achar tudo.
 
 O endereço de cada entrevista é criado uma vez e guardado em dados/paginas.json,
@@ -20,6 +23,8 @@ SITE = "https://prosapublica.com.br"
 YT = "dados/youtube.json"
 MAPA = "dados/paginas.json"
 PASTA = "programas"
+FISC = "dados/fiscalizacao.json"
+KIT = "dados/midiakit.json"
 GA = "G-BEKKZ7PJBT"
 BRT = timezone(timedelta(hours=-3))
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho",
@@ -112,6 +117,28 @@ h2{font-size:clamp(1.4rem,3vw,1.9rem);font-weight:800;margin-top:56px}
 .lista small{color:var(--muted)}
 .apoio{margin-top:56px;background:var(--surface);border-radius:20px;padding:24px}
 .apoio p{margin:8px 0 0;color:var(--muted)}
+.pautas{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:16px}
+.pautas a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:18px;padding:20px}
+.pautas a:hover{border-color:var(--muted)}
+.pautas b{display:block;font-family:var(--display);font-size:1.3rem;line-height:1.15}
+.pautas p{margin:8px 0 0;color:var(--muted)}
+.tag{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--ipe);color:var(--cerrado);padding:4px 10px;border-radius:999px}
+.situacao{margin-top:20px;background:var(--surface);border-radius:14px;padding:14px 18px}
+.docs,.encs{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
+.docs li,.encs li{border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.docs b,.encs b{display:block;line-height:1.3}
+.docs small,.encs small{display:block;color:var(--muted);margin-top:4px}
+.encs dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:10px 0 0}
+.encs dt{color:var(--muted)}.encs dd{margin:0}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;margin-top:28px}
+.nums div{background:var(--cerrado);color:#fff;border-radius:18px;padding:20px}
+.nums strong{display:block;font-family:var(--display);font-size:2rem;color:var(--ipe);line-height:1.05}
+.nums span{display:block;margin-top:6px;color:var(--on-dark-muted)}
+.pacotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:28px}
+.pacotes article{border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.pacotes h3{font-family:var(--display);font-size:1.3rem;margin:0}
+.pacotes .valor{font-weight:600}
+.pacotes ul{margin:0;padding-left:1.1em;color:var(--muted)}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
 footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:8px 20px}
 """
@@ -149,7 +176,7 @@ def cabeca(titulo, descricao, url, imagem, img_w, img_h, tipo="website", extra="
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="/">Prosa<span>Pública</span></a>
-  <nav aria-label="Principal"><a href="/">Ouvir ao vivo</a><a href="/programas/">Entrevistas</a><a href="/#pauta">Mande sua pauta</a><a href="/#anuncie">Anuncie</a></nav>
+  <nav aria-label="Principal"><a href="/">Ouvir ao vivo</a><a href="/programas/">Entrevistas</a><a href="/fiscalizacao/">Fiscalização</a><a href="/#pauta">Mande sua pauta</a><a href="/midia-kit/">Anuncie</a></nav>
 </div></header>
 """.format(ga=GA, t=e(titulo), d=e(descricao), u=e(url), img=e(imagem), w=img_w, h=img_h, tipo=tipo, css=ESTILO, extra=extra)
 
@@ -226,6 +253,115 @@ def pagina_lista(videos, slugs):
     return cabeca(titulo, desc, SITE + "/programas/", SITE + "/media/og-prosa.jpg", 1200, 630) + corpo + RODAPE
 
 
+def data_curta(iso):
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})", iso or "")
+    return "%s/%s/%s" % (m.group(3), m.group(2), m.group(1)) if m else ""
+
+
+def visiveis(lista):
+    return [x for x in (lista or []) if x.get("publicar", True)]
+
+
+def item_doc(d):
+    nome = e(d.get("nome"))
+    if d.get("link"):
+        nome = '<a href="%s" target="_blank" rel="noopener">%s</a>' % (e(d["link"]), nome)
+    info = " · ".join(x for x in (e(d.get("orgao")), e(data_curta(d.get("data")))) if x)
+    onde = ("Onde conferir: " + e(d["onde"])) if d.get("onde") else ""
+    return "<li><b>%s</b>%s%s</li>" % (nome, "<small>%s</small>" % info if info else "", "<small>%s</small>" % onde if onde else "")
+
+
+def item_enc(x):
+    campos = [("Órgão", x.get("orgao")), ("Número", x.get("numero")), ("Data", data_curta(x.get("data"))),
+              ("Quem enviou", x.get("autor")), ("Situação", x.get("situacao"))]
+    dl = "".join("<dt>%s</dt><dd>%s</dd>" % (k, e(v)) for k, v in campos if v)
+    return "<li><b>%s</b><dl>%s</dl></li>" % (e(x.get("tipo")), dl)
+
+
+def pagina_pauta(p, todas):
+    url = "%s/fiscalizacao/%s/" % (SITE, p["id"])
+    docs = visiveis(p.get("documentos"))
+    encs = visiveis(p.get("encaminhamentos"))
+    outras = [o for o in todas if o["id"] != p["id"]][:4]
+    corpo = """<main><article class="wrap">
+  <p class="eyebrow">Fiscalização · {tema}</p>
+  <h1>{t}</h1>
+  <div class="texto"><p>{resumo}</p></div>
+  {sit}
+  <h2>Documentos públicos</h2>
+  {docs}
+  <h2>O que foi encaminhado</h2>
+  {encs}
+  <aside class="apoio" aria-label="Mande sua pauta">
+    <b>Viu algo que precisa ser conferido?</b>
+    <p>Mande sua pauta para o Prosa pelo <a href="https://wa.me/5564992841210" target="_blank" rel="noopener">WhatsApp</a>. A gente lê os documentos e leva ao ar.</p>
+  </aside>
+  {mais}
+</article></main>
+""".format(tema=e(p.get("tema")), t=e(p["titulo"]), resumo=e(p.get("resumo")),
+           sit='<p class="situacao"><b>Situação:</b> %s</p>' % e(p["situacao"]) if p.get("situacao") else "",
+           docs='<ul class="docs">%s</ul>' % "".join(item_doc(d) for d in docs) if docs else '<p class="data">Os documentos desta pauta ainda vão ser listados aqui.</p>',
+           encs='<ul class="encs">%s</ul>' % "".join(item_enc(x) for x in encs) if encs else ('<p class="data">Os encaminhamentos desta pauta ainda vão ser listados aqui.</p>' if p.get("encaminhamentos") else '<p class="data">Nenhum encaminhamento registrado até agora.</p>'),
+           mais=('<h2>Outras pautas</h2>\n<ul class="pautas">%s</ul>' % "".join(cartao_pauta(o) for o in outras)) if outras else "")
+    return cabeca(p["titulo"] + " | Fiscalização do Prosa Pública", resumo_curto(p.get("resumo")), url,
+                  SITE + "/media/og-prosa.jpg", 1200, 630, "article") + corpo + RODAPE
+
+
+def cartao_pauta(p):
+    return '<li><a href="/fiscalizacao/{id}/"><span class="tag">{tema}</span><b>{t}</b><p>{r}</p></a></li>'.format(
+        id=e(p["id"]), tema=e(p.get("tema")), t=e(p["titulo"]), r=e(resumo_curto(p.get("resumo"), 140)))
+
+
+def pagina_fiscalizacao(pautas):
+    desc = "As pautas que o Prosa Pública fiscalizou em Jataí, com os documentos públicos para você conferir e os pedidos enviados ao Ministério Público, ao TCM e a outros órgãos."
+    corpo = """<main><div class="wrap">
+  <p class="eyebrow">Fiscalização</p>
+  <h1>Confira você mesmo.</h1>
+  <div class="texto"><p>Cada pauta de fiscalização do Prosa tem aqui um resumo, os documentos públicos em que ela se baseia e onde conferir cada um, e os pedidos de informação, representações e denúncias enviados aos órgãos de controle.</p></div>
+  <ul class="pautas">{itens}</ul>
+  <h2>Onde conferir</h2>
+  <ul class="docs">
+    <li><b><a href="https://intranet.jatai.go.gov.br/intranet/sistemas/diario-oficial/diario-site.php" target="_blank" rel="noopener">Diário Oficial do Município</a></b><small>Leis, decretos, contratos e licitações da Prefeitura.</small></li>
+    <li><b><a href="https://www.jatai.go.leg.br/" target="_blank" rel="noopener">Portal da Câmara de Jataí</a></b><small>Projetos, votações, folha de pagamento e contratos da Câmara.</small></li>
+    <li><b><a href="https://pncp.gov.br/" target="_blank" rel="noopener">Portal Nacional de Contratações Públicas</a></b><small>Contratos e licitações de todo o país, com os documentos.</small></li>
+    <li><b><a href="https://www.tcm.go.gov.br/" target="_blank" rel="noopener">Tribunal de Contas dos Municípios de Goiás</a></b><small>Processos, denúncias e decisões sobre as contas dos municípios.</small></li>
+  </ul>
+</div></main>
+""".format(itens="".join(cartao_pauta(p) for p in pautas))
+    return cabeca("Fiscalização | Prosa Pública", desc, SITE + "/fiscalizacao/", SITE + "/media/og-prosa.jpg", 1200, 630) + corpo + RODAPE
+
+
+def pagina_midiakit(kit, n_entrevistas):
+    desc = "Apoie o Prosa Pública, o programa sobre Jataí na Rádio Jataí Goiás: audiência, formatos de apoio e contato."
+    nums = list(kit.get("audiencia", []))
+    if n_entrevistas:
+        nums.append({"numero": str(n_entrevistas), "rotulo": "entrevistas completas no YouTube"})
+    zap = "https://wa.me/5564992841210?text=" + re.sub(r"[^A-Za-z0-9\-_.~]", lambda m: "".join("%%%02X" % b for b in m.group(0).encode()),
+                                                         "Olá! Vi o mídia kit e quero saber como apoiar o Prosa Pública.")
+    pacotes = "".join("<article><h3>%s</h3><span class=\"valor\">%s</span><ul>%s</ul></article>" % (
+        e(p.get("nome")), e(p.get("valor")), "".join("<li>%s</li>" % e(i) for i in p.get("inclui", []))) for p in kit.get("pacotes", []))
+    corpo = """<main><div class="wrap">
+  <p class="eyebrow">Mídia kit · {atual}</p>
+  <h1>Sua marca na conversa da cidade.</h1>
+  <div class="texto"><p>O Prosa Pública é feito em Jataí, para Jataí. São duas horas de rádio ao vivo de segunda a sexta, com entrevistas, música e os assuntos públicos da cidade explicados, que seguem no Instagram e no YouTube.</p></div>
+  <div class="nums">{nums}</div>
+  <h2>Formas de apoiar</h2>
+  <div class="pacotes">{pacotes}</div>
+  <h2>Como funciona</h2>
+  <ul class="docs">{regras}</ul>
+  <div class="acoes"><a class="btn ipe" href="{zap}" target="_blank" rel="noopener">Conversar pelo WhatsApp</a><a class="btn ghost" href="/">Ouvir o Prosa ao vivo</a></div>
+</div></main>
+""".format(atual=e(kit.get("atualizado")), nums="".join("<div><strong>%s</strong><span>%s</span></div>" % (e(x["numero"]), e(x["rotulo"])) for x in nums),
+           pacotes=pacotes, regras="".join("<li><b>%s</b></li>" % e(r) for r in kit.get("regras", [])), zap=e(zap))
+    return cabeca("Mídia kit | Prosa Pública", desc, SITE + "/midia-kit/", SITE + "/media/og-prosa.jpg", 1200, 630) + corpo + RODAPE
+
+
+def escreve(caminho, texto):
+    os.makedirs(os.path.dirname(caminho), exist_ok=True)
+    with open(caminho, "w", encoding="utf-8") as f:
+        f.write(texto)
+
+
 def main():
     y = json.load(open(YT, encoding="utf-8"))
     videos = [v for v in y.get("videos", []) if v.get("id") and not v.get("short")]
@@ -259,9 +395,32 @@ def main():
     with open(os.path.join(PASTA, "index.html"), "w", encoding="utf-8") as f:
         f.write(pagina_lista(videos, slugs))
 
+    extras = []
+    try:
+        fisc = json.load(open(FISC, encoding="utf-8"))
+    except Exception:
+        fisc = {}
+    pautas = [p for p in visiveis(fisc.get("pautas")) if p.get("id") and p.get("titulo")]
+    if os.path.isdir("fiscalizacao"):
+        shutil.rmtree("fiscalizacao")
+    if pautas:
+        escreve("fiscalizacao/index.html", pagina_fiscalizacao(pautas))
+        extras.append(SITE + "/fiscalizacao/")
+        for p in pautas:
+            escreve("fiscalizacao/%s/index.html" % p["id"], pagina_pauta(p, pautas))
+            extras.append("%s/fiscalizacao/%s/" % (SITE, p["id"]))
+    try:
+        kit = json.load(open(KIT, encoding="utf-8"))
+    except Exception:
+        kit = None
+    if kit:
+        escreve("midia-kit/index.html", pagina_midiakit(kit, len(videos)))
+        extras.append(SITE + "/midia-kit/")
+
     hoje = datetime.now(timezone.utc).date().isoformat()
     urls = [(SITE + "/", hoje), (SITE + "/programas/", (videos[0].get("publicado") or hoje)[:10] if videos else hoje)]
     urls += [("%s/%s/%s/" % (SITE, PASTA, slugs[v["id"]]), (v.get("publicado") or hoje)[:10]) for v in videos]
+    urls += [(u, (fisc.get("atualizado") or hoje)[:10]) for u in extras]
     with open("sitemap.xml", "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         for u, d in urls:
@@ -274,7 +433,7 @@ def main():
             "_resumos_formato": "{\"ID_DO_VIDEO\": \"texto\"}: resumo próprio que substitui a descrição do YouTube na página da entrevista"}
     if novo != mapa:
         json.dump(novo, open(MAPA, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-    print("Páginas geradas:", len(videos))
+    print("Páginas geradas:", len(videos), "entrevistas,", len(pautas), "pautas de fiscalização")
 
 
 if __name__ == "__main__":
