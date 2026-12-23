@@ -1,11 +1,16 @@
 {
-  "atualizado": "2026-12-22T18:15:00-03:00",
+  "atualizado": "2026-12-23T18:15:00-03:00",
   "proximo": null,
   "programas": [
     {
       "data": "2026-12-22",
       "titulo": "Gente de Jataí com a Mãe Leda de Iansã: banda marcial, família e terreiro",
       "convidado": "Mãe Leda de Iansã, maestra de banda marcial e mãe de santo"
+    },
+    {
+      "data": "2026-12-17",
+      "titulo": "Gente de Jataí com o Coletivo Atravessamentos: arte, cultura e educação popular",
+      "convidado": "Karine Soares, filósofa, educadora popular e fundadora do Coletivo Atravessamentos"
     },
     {
       "data": "2026-12-16",
@@ -26,11 +31,6 @@
       "data": "2026-12-08",
       "titulo": "Gente de Jataí com Nelson Antônio, o Prefeito João de Barro",
       "convidado": "Nelson Antônio da Silva, ex-prefeito de Jataí e ex-deputado estadual"
-    },
-    {
-      "data": "2026-12-04",
-      "titulo": "Gente de Jataí com Arabella Gomorra: arte drag e saúde mental LGBT",
-      "convidado": "Arabella Gomorra, drag queen e psicóloga, com participação de Céu Santos"
     }
   ]
 }
