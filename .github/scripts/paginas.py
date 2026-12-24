@@ -25,6 +25,7 @@ MAPA = "dados/paginas.json"
 PASTA = "programas"
 FISC = "dados/fiscalizacao.json"
 KIT = "dados/midiakit.json"
+AUD = "dados/audiencia.json"
 GA = "G-BEKKZ7PJBT"
 CANAL = "https://whatsapp.com/channel/0029Vb9p6kCJENxznOWoCd0M"
 BRT = timezone(timedelta(hours=-3))
@@ -137,6 +138,8 @@ h2{font-size:clamp(1.4rem,3vw,1.9rem);font-weight:800;margin-top:56px}
 .nums div{background:var(--cerrado);color:#fff;border-radius:18px;padding:20px}
 .nums strong{display:block;font-family:var(--display);font-size:2rem;color:var(--ipe);line-height:1.05}
 .nums span{display:block;margin-top:6px;color:var(--on-dark-muted)}
+.nums small{display:block;margin-top:8px;font-size:.8rem;color:var(--on-dark-muted);opacity:.85}
+.nums small a{color:var(--ipe)}
 .pacotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:28px}
 .pacotes article{border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
 .pacotes h3{font-family:var(--display);font-size:1.3rem;margin:0}
@@ -342,11 +345,31 @@ def pagina_fiscalizacao(pautas):
     return cabeca("Fiscalização | Prosa Pública", desc, SITE + "/fiscalizacao/", SITE + "/media/og-prosa.jpg", 1200, 630) + corpo + RODAPE
 
 
-def pagina_midiakit(kit, n_entrevistas):
+def numero_br(n):
+    if isinstance(n, (int, float)) and not isinstance(n, bool):
+        return "{:,.0f}".format(n).replace(",", ".")
+    return str(n or "")
+
+
+def cartao_audiencia(x):
+    nota = []
+    if x.get("publicado"):
+        nota.append("publicado em " + data_curta(x["publicado"]))
+    if x.get("ate"):
+        nota.append("até " + data_curta(x["ate"]))
+    elif x.get("lido_em"):
+        nota.append("lido em " + data_curta(x["lido_em"]))
+    link = ' <a href="%s" target="_blank" rel="noopener">ver</a>' % e(x["link"]) if x.get("link") else ""
+    return "<div><strong>%s</strong><span>%s</span>%s</div>" % (
+        e(numero_br(x.get("numero"))), e(x.get("rotulo")),
+        "<small>%s%s</small>" % (e(" · ".join(nota)), link) if (nota or link) else "")
+
+
+def pagina_midiakit(kit, n_entrevistas, audiencia=None):
     desc = "Apoie o Prosa Pública, o programa sobre Jataí na Rádio Jataí Goiás: audiência, formatos de apoio e contato."
-    nums = list(kit.get("audiencia", []))
+    nums = [x for x in (audiencia or {}).get("itens", []) if x.get("numero") not in (None, "")] or list(kit.get("audiencia", []))
     if n_entrevistas:
-        nums.append({"numero": str(n_entrevistas), "rotulo": "entrevistas completas no YouTube"})
+        nums.append({"numero": n_entrevistas, "rotulo": "entrevistas completas no YouTube", "lido_em": datetime.now(BRT).date().isoformat()})
     zap = "https://wa.me/5564992841210?text=" + re.sub(r"[^A-Za-z0-9\-_.~]", lambda m: "".join("%%%02X" % b for b in m.group(0).encode()),
                                                          "Olá! Vi o mídia kit e quero saber como apoiar o Prosa Pública.")
     pacotes = "".join("<article><h3>%s</h3><span class=\"valor\">%s</span><ul>%s</ul></article>" % (
@@ -356,13 +379,14 @@ def pagina_midiakit(kit, n_entrevistas):
   <h1>Sua marca na conversa da cidade.</h1>
   <div class="texto"><p>O Prosa Pública é feito em Jataí, para Jataí. São duas horas de rádio ao vivo de segunda a sexta, com entrevistas, música e os assuntos públicos da cidade explicados, que seguem no Instagram e no YouTube.</p></div>
   <div class="nums">{nums}</div>
+  <p class="data">Os números do Instagram são do perfil @prosapublica. Cada um mostra a data em que foi lido.</p>
   <h2>Formas de apoiar</h2>
   <div class="pacotes">{pacotes}</div>
   <h2>Como funciona</h2>
   <ul class="docs">{regras}</ul>
   <div class="acoes"><a class="btn ipe" href="{zap}" target="_blank" rel="noopener">Conversar pelo WhatsApp</a><a class="btn ghost" href="/">Ouvir o Prosa ao vivo</a></div>
 </div></main>
-""".format(atual=e(kit.get("atualizado")), nums="".join("<div><strong>%s</strong><span>%s</span></div>" % (e(x["numero"]), e(x["rotulo"])) for x in nums),
+""".format(atual=e(("números atualizados em " + data_curta(max([x.get("lido_em") for x in (audiencia or {}).get("itens", []) if x.get("lido_em")] or [""]))) if max([x.get("lido_em") for x in (audiencia or {}).get("itens", []) if x.get("lido_em")] or [""]) else kit.get("atualizado")), nums="".join(cartao_audiencia(x) for x in nums),
            pacotes=pacotes, regras="".join("<li><b>%s</b></li>" % e(r) for r in kit.get("regras", [])), zap=e(zap))
     return cabeca("Mídia kit | Prosa Pública", desc, SITE + "/midia-kit/", SITE + "/media/og-prosa.jpg", 1200, 630) + corpo + RODAPE
 
@@ -451,7 +475,11 @@ def main():
     except Exception:
         kit = None
     if kit:
-        escreve("midia-kit/index.html", pagina_midiakit(kit, len(videos)))
+        try:
+            aud = json.load(open(AUD, encoding="utf-8"))
+        except Exception:
+            aud = None
+        escreve("midia-kit/index.html", pagina_midiakit(kit, len(videos), aud))
         extras.append(SITE + "/midia-kit/")
 
     hoje = datetime.now(timezone.utc).date().isoformat()

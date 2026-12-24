@@ -5,7 +5,7 @@ on:
     - cron: "0 21 * * *"   # todo dia às 18h (horário de Brasília)
   workflow_dispatch:
   push:
-    paths: ["dados/config.json", "dados/paginas.json", "dados/fiscalizacao.json", "dados/midiakit.json", ".github/scripts/youtube.py", ".github/scripts/paginas.py"]
+    paths: ["dados/config.json", "dados/paginas.json", "dados/fiscalizacao.json", "dados/midiakit.json", "dados/audiencia.json", ".github/scripts/youtube.py", ".github/scripts/paginas.py"]
 
 permissions:
   contents: write
