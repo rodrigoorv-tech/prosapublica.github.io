@@ -116,6 +116,7 @@ h2{font-size:clamp(1.4rem,3vw,1.9rem);font-weight:800;margin-top:56px}
 .lista img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;background:var(--cerrado);display:block}
 .lista b{font-family:var(--display);font-size:1.08rem;line-height:1.2}
 .lista small{color:var(--muted)}
+.lista .pthumb{display:flex;align-items:flex-end;aspect-ratio:16/9;border-radius:14px;background:var(--terra);color:#fff;font-weight:600;font-size:.9rem;padding:14px;box-sizing:border-box}
 .apoio{margin-top:56px;background:var(--surface);border-radius:20px;padding:24px}
 .apoio p{margin:8px 0 0;color:var(--muted)}
 .canal-wa{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;background:#25D366;color:#0B2E1C;font-weight:600;text-decoration:none;margin-top:14px}
@@ -197,7 +198,12 @@ def cartao(v, slugs):
         p=PASTA, s=slugs[v["id"]], id=e(v["id"]), t=e(limpa(v["titulo"])), d=e(data_br(v.get("publicado"))))
 
 
-def pagina_entrevista(v, slugs, resumos, outros):
+def cartao_pauta_lista(p):
+    return '<li><a href="/fiscalizacao/{id}/"><span class="pthumb">Fiscalização · {tema}</span><b>{t}</b><small>Os documentos para você conferir</small></a></li>'.format(
+        id=e(p["id"]), tema=e(p.get("tema")), t=e(p["titulo"]))
+
+
+def pagina_entrevista(v, slugs, resumos, outros, pauta=None):
     titulo = limpa(v["titulo"])
     s = slugs[v["id"]]
     url = "%s/%s/%s/" % (SITE, PASTA, s)
@@ -238,8 +244,9 @@ def pagina_entrevista(v, slugs, resumos, outros):
 """.format(canal=e(CANAL), t=e(titulo), iso=e(v.get("publicado", "")), d=e(data_br(v.get("publicado"))), id=e(v["id"]),
            texto=paragrafos(texto) or "<p>Entrevista completa do Prosa Pública, o programa sobre Jataí que vai ao ar de segunda a sexta, das 16h às 18h, na Rádio Jataí Goiás.</p>",
            zap=e(compartilhar),
-           mais=('<h2>Mais entrevistas</h2>\n<ul class="lista">%s</ul>\n<p class="acoes"><a class="btn ghost" href="/programas/">Todas as entrevistas</a></p>'
-                 % "".join(cartao(o, slugs) for o in outros)) if outros else "")
+           mais=('<h2>Continue por aqui</h2>\n<ul class="lista">%s%s</ul>\n<p class="acoes"><a class="btn ghost" href="/programas/">Todas as entrevistas</a>%s</p>'
+                 % ("".join(cartao(o, slugs) for o in outros[:2]), cartao_pauta_lista(pauta) if pauta else "",
+                    '<a class="btn ghost" href="/fiscalizacao/">Todas as pautas</a>' if pauta else "")) if (outros or pauta) else "")
     return cabeca(titulo + " | Prosa Pública", desc, url, thumb, 480, 360, "video.other", extra) + corpo + RODAPE
 
 
@@ -387,15 +394,22 @@ def main():
         slugs[v["id"]] = s
         usados.add(s)
 
+    try:
+        _f = json.load(open(FISC, encoding="utf-8"))
+    except Exception:
+        _f = {}
+    pautas_ok = [p for p in visiveis(_f.get("pautas")) if p.get("id") and p.get("titulo")]
+
     # Refaz a pasta das páginas do zero, para não sobrar página de vídeo removido.
     if os.path.isdir(PASTA):
         shutil.rmtree(PASTA)
     os.makedirs(PASTA)
     for i, v in enumerate(videos):
-        outros = (videos[:i] + videos[i + 1:])[:6]
+        outros = (videos[:i] + videos[i + 1:])[:2]
+        pauta = pautas_ok[i % len(pautas_ok)] if pautas_ok else None
         os.makedirs(os.path.join(PASTA, slugs[v["id"]]))
         with open(os.path.join(PASTA, slugs[v["id"]], "index.html"), "w", encoding="utf-8") as f:
-            f.write(pagina_entrevista(v, slugs, resumos, outros))
+            f.write(pagina_entrevista(v, slugs, resumos, outros, pauta))
     with open(os.path.join(PASTA, "index.html"), "w", encoding="utf-8") as f:
         f.write(pagina_lista(videos, slugs))
 
