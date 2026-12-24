@@ -249,10 +249,35 @@ footer a{color:var(--ipe)}
 }
 </style>
 <style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<style>
+/* Natal: aparece sozinho de 24/12 a 6/1 (horário de Brasília). Para testar: ?natal=1 */
+.natal-luzes,.natal{display:none}
+.fim-de-ano .hero{position:relative}
+.fim-de-ano .hero .wrap{padding-top:clamp(52px,6vw,64px)}
+.fim-de-ano .natal-luzes{display:block;position:absolute;inset:0 0 auto;height:44px;overflow:hidden;pointer-events:none}
+.natal-luzes svg{display:block;height:44px;width:auto;max-width:none}
+.natal-luzes .l{animation:natal-pisca 3.2s ease-in-out infinite}
+.natal-luzes .l2{animation-delay:-1.1s}.natal-luzes .l3{animation-delay:-2.2s}
+@keyframes natal-pisca{50%{opacity:.35}}
+.fim-de-ano .natal{display:flex;align-items:center;gap:clamp(14px,2.5vw,24px);margin:0 0 clamp(20px,3vw,28px)}
+.natal img{width:clamp(84px,11vw,124px);height:auto;flex:none}
+.natal b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(1.35rem,2.6vw,1.8rem);line-height:1.1;color:var(--ipe)}
+.natal span{display:block;margin-top:4px;color:var(--on-dark-muted);line-height:1.35}
+</style>
+<script>
+(function(){
+  var h=new Date(Date.now()-3*3600e3).toISOString().slice(0,10), t=/[?&]natal=1/.test(location.search);
+  if(t||(h>='2026-12-24'&&h<='2027-01-06')){
+    document.documentElement.classList.add('fim-de-ano');
+    if(!t&&h>'2026-12-25') document.documentElement.classList.add('ano-novo');
+  }
+})();
+</script>
 </head>
 <body>
 
 <header class="hero">
+  <div class="natal-luzes" id="natalLuzes" aria-hidden="true"></div>
   <div class="wrap">
     <nav class="nav" aria-label="Principal">
       <a class="brand" href="#topo" id="topo" aria-label="Prosa Pública, início">
@@ -278,6 +303,7 @@ footer a{color:var(--ipe)}
     <div class="hero-grid">
       <div class="hero-esq">
         <div class="hero-txt">
+          <div class="natal"><img src="/media/ipe-natal.svg" width="840" height="700" alt="" loading="lazy"><p style="margin:0"><b id="natalTit">Feliz Natal, Jataí.</b><span id="natalTxt">Que não falte boa prosa na sua mesa.</span></p></div>
           <h1>A conversa que <em>Jataí</em> precisa ter.</h1>
           <p class="lede">Um programa sobre Jataí: a gente, a música, as histórias e o que acontece na cidade. Tudo explicadinho, sem enrolação.</p>
         </div>
@@ -659,5 +685,21 @@ footer a{color:var(--ipe)}
 })();
 </script>
 <script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"d7e34a46f69bdf8ce78c9719922608b2"})});</script>
+<script>
+(function(){
+  var r=document.documentElement; if(!r.classList.contains('fim-de-ano')) return;
+  if(r.classList.contains('ano-novo')){
+    document.getElementById('natalTit').textContent='Boas festas, Jataí.';
+    document.getElementById('natalTxt').textContent='Que 2027 chegue com saúde e boa prosa.';
+  }
+  var c=['#F5B700','#C2462B','#F4F2EC'],W=200,n=16,o='',k=0;
+  for(var i=0;i<n;i++){
+    var x=i*W; o+='<path d="M'+x+' -2Q'+(x+W/2)+' 38 '+(x+W)+' -2" fill="none" stroke="#2F5E4B" stroke-width="2"/>';
+    for(var q=1;q<6;q++){ var t=q/6,X=x+t*W,Y=-2+80*t*(1-t),m=k++%3;
+      o+='<g class="l l'+(m+1)+'"><circle cx="'+X+'" cy="'+(Y+9)+'" r="13" fill="'+c[m]+'" opacity=".18"/><ellipse cx="'+X+'" cy="'+(Y+9)+'" rx="4.5" ry="6.5" fill="'+c[m]+'"/></g>'; }
+  }
+  document.getElementById('natalLuzes').innerHTML='<svg viewBox="0 0 '+W*n+' 44" width="'+W*n+'" height="44">'+o+'</svg>';
+})();
+</script>
 </body>
 </html>
