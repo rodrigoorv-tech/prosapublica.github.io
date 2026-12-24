@@ -1,7 +1,17 @@
 {
-  "atualizado": "2026-12-23T18:15:00-03:00",
+  "atualizado": "2026-12-24T18:15:00-03:00",
   "proximo": null,
   "programas": [
+    {
+      "data": "2026-12-24",
+      "titulo": "Gente de Jataí com Deiner Costa: o corretor, o militante e a caravana",
+      "convidado": "Deiner Costa, corretor de imóveis e militante do PCdoB"
+    },
+    {
+      "data": "2026-12-23",
+      "titulo": "Gente de Jataí com Moni Carmo e a situação da educação municipal",
+      "convidado": "Moni Carmo, artista, escritora e técnica da UFJ; Rosa Helena, presidenta da Regional do Sintego em Jataí"
+    },
     {
       "data": "2026-12-22",
       "titulo": "Gente de Jataí com a Mãe Leda de Iansã: banda marcial, família e terreiro",
@@ -21,16 +31,6 @@
       "data": "2026-12-15",
       "titulo": "Prosa Especial com Delúbio Soares e o dinheiro do Natal Encantado",
       "convidado": "Delúbio Soares, professor e ex-tesoureiro nacional do PT"
-    },
-    {
-      "data": "2026-12-09",
-      "titulo": "Gente de Jataí com Viny: a pré-Bienal da juventude e a troca do casarão",
-      "convidado": "Viny, estudante de Geografia da UFJ e militante da UJS"
-    },
-    {
-      "data": "2026-12-08",
-      "titulo": "Gente de Jataí com Nelson Antônio, o Prefeito João de Barro",
-      "convidado": "Nelson Antônio da Silva, ex-prefeito de Jataí e ex-deputado estadual"
     }
   ]
 }

@@ -1,6 +1,24 @@
 {
-  "atualizado": "2026-12-23T18:15:00-03:00",
+  "atualizado": "2026-12-24T18:15:00-03:00",
   "posts": [
+    {
+      "link": "https://www.instagram.com/reel/DhWB0JTS9cC/",
+      "quadro": "Gente de Jataí",
+      "titulo": "De Jataí ao Carrousel du Louvre, em Paris",
+      "resumo": "Moni Carmo, artista plástica e técnica da UFJ"
+    },
+    {
+      "link": "https://www.instagram.com/reel/DhVhXMmywPQ/",
+      "quadro": "Prosa Pública",
+      "titulo": "Vai ter greve dos profissionais da educação em Jataí?",
+      "resumo": "Rosa Helena, do Sintego Regional, fala da assembleia da categoria"
+    },
+    {
+      "link": "https://www.instagram.com/reel/DhTnMIVSakZ/",
+      "quadro": "Prosa Pública",
+      "titulo": "Direito não é favor: o piso de 2022 ainda não chegou",
+      "resumo": "Rosa Helena compara aumentos na Câmara e a situação dos professores"
+    },
     {
       "link": "https://www.instagram.com/reel/DhS5-90SQdG/",
       "quadro": "Prosa Pública",
@@ -18,24 +36,6 @@
       "quadro": "Prosa Pública",
       "titulo": "O Brasil não é mais colônia, mas as ideias continuam",
       "resumo": "Karine Soares, do Coletivo Atravessamentos, explica a decolonialidade"
-    },
-    {
-      "link": "https://www.instagram.com/reel/DhJSGQVSCiR/",
-      "quadro": "Prosa Pública",
-      "titulo": "Auxílio-saúde dos vereadores: agora é com o prefeito",
-      "resumo": "Parecer anexado ao projeto fala em alimentação, não em saúde"
-    },
-    {
-      "link": "https://www.instagram.com/reel/DhIQM4XSxyW/",
-      "quadro": "Prosa Pública",
-      "titulo": "Auxílio-saúde de R$ 3 mil aprovado em 38 minutos",
-      "resumo": "Câmara de Jataí cria benefício para vereadores e servidores"
-    },
-    {
-      "link": "https://www.instagram.com/reel/DhGuQVjSZ54/",
-      "quadro": "Gente de Jataí",
-      "titulo": "A irmã que morreu de desnutrição",
-      "resumo": "Professora Socorro e a infância ao lado da mãe lavadeira"
     }
   ]
 }
