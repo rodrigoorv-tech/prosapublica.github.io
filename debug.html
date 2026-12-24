@@ -660,19 +660,27 @@ footer a{color:var(--ipe)}
 </script>
 <script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"d7e34a46f69bdf8ce78c9719922608b2"})});</script>
 <script>
-setTimeout(function(){
-  var W=document.documentElement.clientWidth, out=[];
-  document.querySelectorAll('body *').forEach(function(e){
-    var r=e.getBoundingClientRect();
-    if(r.width>0 && (r.right>W+1 || r.left< -1)){
-      var p=e.parentElement, pr=p?p.getBoundingClientRect():null;
-      if(!pr || pr.right<=W+1) out.push(e.tagName.toLowerCase()+'.'+(e.className||'').toString().replace(/\s+/g,'.')+'#'+(e.id||'')+' L'+Math.round(r.left)+' R'+Math.round(r.right)+' W'+W);
+(function(){
+  var log=[], t0=Date.now();
+  function amostra(){
+    var W=document.documentElement.clientWidth, S=document.documentElement.scrollWidth;
+    if(S>W){
+      var out=[];
+      document.querySelectorAll('body *').forEach(function(e){
+        var r=e.getBoundingClientRect();
+        if(r.width>0 && r.right>W+1){
+          var p=e.parentElement, pr=p?p.getBoundingClientRect():null;
+          if(!pr || pr.right<=W+1) out.push(e.tagName.toLowerCase()+'.'+String(e.className||'').replace(/\s+/g,'.')+' L'+Math.round(r.left)+' R'+Math.round(r.right)+' Wd'+Math.round(r.width)+' pai='+(p?p.tagName.toLowerCase()+'.'+String(p.className||'').replace(/\s+/g,'.'):''));
+        }
+      });
+      log.push('t='+(Date.now()-t0)+' S='+S+' W='+W+' :: '+out.slice(0,6).join(' | '));
     }
-  });
-  var d=document.createElement('pre'); d.id='DBG'; d.setAttribute('aria-label','DBG');
-  d.textContent='DBG scrollW='+document.documentElement.scrollWidth+' W='+W+'\n'+out.slice(0,40).join('\n');
-  document.body.insertBefore(d,document.body.firstChild);
-},6000);
+  }
+  var n=0, id=setInterval(function(){ amostra(); if(++n>40){ clearInterval(id);
+    var d=document.createElement('pre'); d.id='DBG'; d.setAttribute('aria-label','DBG');
+    d.textContent='DBG\n'+(log.length?log.slice(0,12).join('\n'):'sem transbordo');
+    d.style.whiteSpace='pre-wrap'; document.body.insertBefore(d,document.body.firstChild);} },250);
+})();
 </script>
 </body>
 </html>
