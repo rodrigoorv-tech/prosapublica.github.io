@@ -373,6 +373,25 @@ def escreve(caminho, texto):
         f.write(texto)
 
 
+def data_programa(v):
+    """Data em que a entrevista foi ao ar: a primeira data citada na descrição do vídeo
+    (como 23/12 ou 16/12/2026), ou, sem ela, a data de publicação no YouTube."""
+    pub = quando(v.get("publicado"))
+    m = re.search(r"\b(\d{1,2})/(\d{1,2})(?:/(\d{4}))?\b", v.get("descricao") or "")
+    if m and pub:
+        dia, mes = int(m.group(1)), int(m.group(2))
+        ano = int(m.group(3)) if m.group(3) else pub.year
+        try:
+            d = datetime(ano, mes, dia, tzinfo=BRT)
+            if not m.group(3) and d.date() > pub.date():
+                d = d.replace(year=ano - 1)
+            if d.date() <= pub.date():
+                return d.date().isoformat()
+        except ValueError:
+            pass
+    return pub.date().isoformat() if pub else ""
+
+
 def main():
     y = json.load(open(YT, encoding="utf-8"))
     videos = [v for v in y.get("videos", []) if v.get("id") and not v.get("short")]
@@ -447,7 +466,10 @@ def main():
     with open("robots.txt", "w", encoding="utf-8") as f:
         f.write("User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % SITE)
 
-    novo = {"slugs": slugs, "resumos": resumos,
+    manuais = mapa.get("datas_manuais", {})
+    datas = {v["id"]: manuais.get(v["id"]) or data_programa(v) for v in videos}
+    novo = {"slugs": slugs, "resumos": resumos, "datas": datas, "datas_manuais": manuais,
+            "_datas_formato": "datas: dia em que cada entrevista foi ao ar, calculado sozinho. Para corrigir um, ponha em datas_manuais {\"ID_DO_VIDEO\": \"AAAA-MM-DD\"}.",
             "_resumos_formato": "{\"ID_DO_VIDEO\": \"texto\"}: resumo próprio que substitui a descrição do YouTube na página da entrevista"}
     if novo != mapa:
         json.dump(novo, open(MAPA, "w", encoding="utf-8"), ensure_ascii=False, indent=2)

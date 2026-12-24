@@ -17,5 +17,24 @@
     "1vhb8t5rEng": "direito-nao-e-favor-professores-de-jatai-horas-extras-piso-e-greve"
   },
   "resumos": {},
+  "datas": {
+    "1vhb8t5rEng": "2026-12-23",
+    "_FvJJpNnenc": "2026-12-22",
+    "h8IxFkSpEm4": "2026-12-17",
+    "8eA7yLCaecw": "2026-12-16",
+    "sNqUOt5uSa4": "2026-12-12",
+    "IW09nX-ka-c": "2026-12-08",
+    "DpRwXoWs1Mc": "2026-12-04",
+    "bil9AijKLek": "2026-12-03",
+    "a__6JUZnoUU": "2026-09-04",
+    "6g7AZyUIiwc": "2026-12-02",
+    "HYp1OSd0cvQ": "2026-12-02",
+    "2ayCVhPNab8": "2026-11-27",
+    "n-TOTWNsRIM": "2026-11-27",
+    "QXylPFCPuZo": "2026-11-26",
+    "ZXZnBZbXrOw": "2026-11-25"
+  },
+  "datas_manuais": {},
+  "_datas_formato": "datas: dia em que cada entrevista foi ao ar, calculado sozinho. Para corrigir um, ponha em datas_manuais {\"ID_DO_VIDEO\": \"AAAA-MM-DD\"}.",
   "_resumos_formato": "{\"ID_DO_VIDEO\": \"texto\"}: resumo próprio que substitui a descrição do YouTube na página da entrevista"
 }
