@@ -228,9 +228,17 @@ footer a{color:var(--ipe)}
 
 @media (min-width:821px){
   .hero .wrap{padding-block:clamp(20px,3vw,32px) clamp(32px,4vw,56px);gap:clamp(28px,4vw,48px)}
-  .onair{padding:16px 18px;gap:12px;border-radius:16px}
-  .onair .when strong{font-size:1.2rem}
-  .onair .play{min-height:48px;padding:10px 16px}
+  .onair{padding:14px 16px;gap:12px;border-radius:16px;flex-direction:row;flex-wrap:wrap;align-items:center}
+  .onair .tag{flex:1 0 100%}
+  .onair .when{flex:1 1 auto;gap:16px}
+  .onair .when div{border-top:0;padding-top:0}
+  .onair .when strong{font-size:1.1rem}
+  .onair .play{flex:0 0 auto;min-height:44px;padding:8px 14px;font-size:.95rem}
+  .onair .fallback,.onair .aviso{flex:1 0 100%}
+}
+@media (min-width:821px) and (max-height:720px){
+  .hoje-frase{display:none}
+  .hero h1{font-size:clamp(2.75rem,min(8vw,10vh),5.75rem)}
 }
 @media (max-width:820px){
   .hero-grid,.pauta,.apoio-grid{grid-template-columns:minmax(0,1fr)}
