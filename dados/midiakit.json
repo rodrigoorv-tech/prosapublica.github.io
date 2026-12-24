@@ -1,11 +1,6 @@
 {
-  "_como_usar": "Esta é a página /midia-kit/. Troque \"Sob consulta\" pelo valor de cada pacote quando quiser mostrar preços. Os números de audiência ficam em \"audiencia\"; o número de entrevistas no YouTube é contado sozinho.",
+  "_como_usar": "Esta é a página /midia-kit/. Troque \"Sob consulta\" pelo valor de cada pacote quando quiser mostrar preços. Os números de audiência ficam em dados/audiencia.json; o número de entrevistas no YouTube é contado sozinho.",
   "atualizado": "dezembro de 2026",
-  "audiencia": [
-    {"numero": "4.880", "rotulo": "seguidores no Instagram @prosapublica"},
-    {"numero": "8 a 12 mil", "rotulo": "visualizações nos reels de maior alcance"},
-    {"numero": "10 horas", "rotulo": "de rádio ao vivo por semana, de segunda a sexta, das 16h às 18h, na Rádio Jataí Goiás"}
-  ],
   "pacotes": [
     {
       "nome": "Apoio na rádio",
