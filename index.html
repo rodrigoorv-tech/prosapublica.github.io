@@ -62,6 +62,16 @@ a{color:inherit}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:end}
 .hero h1{font-size:clamp(2.75rem,8vw,5.75rem);font-weight:800;letter-spacing:-.02em}
 .hero h1 em{font-style:normal;color:var(--ipe)}
+.hoje{display:flex;gap:14px;align-items:center;margin-top:24px;max-width:36rem;background:var(--cerrado-2);border:1px solid #2F5E4B;border-radius:16px;padding:12px;text-decoration:none;color:#fff}
+.hoje:hover{border-color:var(--ipe)}
+.hoje-img{flex:0 0 128px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#0B2E1C;display:block}
+.hoje-img img{width:100%;height:100%;object-fit:cover;display:block}
+.hoje-txt{display:flex;flex-direction:column;gap:4px;min-width:0}
+.hoje-txt small{font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ipe)}
+.hoje-txt b{font-family:var(--display);font-weight:800;font-size:1.15rem;line-height:1.15}
+.hoje-frase{color:var(--on-dark-muted);font-size:.95rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hoje-txt em{font-style:normal;font-weight:600;color:var(--ipe)}
+@media (max-width:480px){.hoje{flex-direction:column;align-items:stretch}.hoje-img{flex:none;width:100%}}
 .canal-wa{display:inline-flex;align-items:center;gap:10px;margin-top:24px;min-height:48px;padding:0 20px;border-radius:12px;background:#25D366;color:#0B2E1C;font-weight:600;text-decoration:none}
 .canal-wa::before{content:"";width:10px;height:10px;border-radius:50%;background:#0B2E1C}
 .hero p.lede{margin:24px 0 0;font-size:1.25rem;color:var(--on-dark-muted);max-width:34ch}
@@ -252,6 +262,10 @@ footer a{color:var(--ipe)}
       <div>
         <h1>A conversa que <em>Jataí</em> precisa ter.</h1>
         <p class="lede">Um programa sobre Jataí: a gente, a música, as histórias e o que acontece na cidade. Tudo explicadinho, sem enrolação.</p>
+        <a class="hoje" id="hoje" href="/programas/" hidden>
+          <span class="hoje-img" id="hojeImg"></span>
+          <span class="hoje-txt"><small id="hojeTag">Veja também</small><b id="hojeTit"></b><span class="hoje-frase" id="hojeFrase"></span><em id="hojeBtn">Ver a entrevista completa →</em></span>
+        </a>
         <a class="canal-wa" href="https://whatsapp.com/channel/0029Vb9p6kCJENxznOWoCd0M" target="_blank" rel="noopener">Siga o Prosa no WhatsApp</a>
       </div>
 
@@ -278,7 +292,7 @@ footer a{color:var(--ipe)}
   <section class="block tv" id="assista-yt" hidden>
     <div class="wrap">
       <p class="eyebrow">Assista</p>
-      <h2>A entrevista mais recente.</h2>
+      <h2>Mais entrevistas do Prosa.</h2>
       <figure class="feat" id="feat">
         <div class="frame" id="featFrame"></div>
         <figcaption><b id="featTit"></b><small id="featData"></small><a id="featPag" class="pag" href="/programas/" hidden>Abrir a página da entrevista →</a></figcaption>
@@ -501,12 +515,15 @@ footer a{color:var(--ipe)}
     if(c.atualizado) mais.push(c.atualizado); stamp();
   }).catch(function(){});
 
-  j('dados/youtube.json').then(function(y){
-    var v=(y.videos||[]).filter(function(x){return !x.short}); if(!v.length) return;
+  Promise.all([j('dados/youtube.json'), j('dados/paginas.json').catch(function(){ return {}; })]).then(function(r){
+    var y=r[0], pg=r[1]||{};
+    var v=(y.videos||[]).filter(function(x){return !x.short});
+    /* A entrevista do card do topo não se repete aqui. */
+    var dest=destaqueDe(v,pg.datas); if(dest) v=v.filter(function(x){return x.id!==dest.id});
+    if(!v.length) return;
     var fr=document.getElementById('featFrame'), tit=document.getElementById('featTit'), dt=document.getElementById('featData'), mini=document.getElementById('miniList');
     function limpa(t){ return t.replace(/\s*\|\s*Prosa Pública\s*$/,''); }
-    var pag=document.getElementById('featPag'), slugs={};
-    j('dados/paginas.json').then(function(m){ slugs=m.slugs||{}; if(atual) liga(atual); }).catch(function(){});
+    var pag=document.getElementById('featPag'), slugs=pg.slugs||{};
     var atual=null;
     function liga(x){ var s=slugs[x.id]; if(s){ pag.href='/programas/'+s+'/'; pag.hidden=false; } else pag.hidden=true; }
     function mostra(x,tocar){
@@ -534,6 +551,35 @@ footer a{color:var(--ipe)}
     document.getElementById('assista-yt').hidden=false;
     if(y.atualizado) mais.push(y.atualizado); stamp();
   }).catch(function(){});
+
+  /* ---------- Entrevista em destaque (topo) ----------
+     Mostra a entrevista mais recente que não seja do programa de hoje, porque quem chega
+     ao site em geral já veio pelo programa do dia. O dia em que cada entrevista foi ao ar
+     vem de dados/paginas.json ("datas"); sem ele, vale a data de publicação no YouTube. */
+  function hojeBRT(){ return new Date(Date.now()-3*3600e3).toISOString().slice(0,10); }
+  function destaqueDe(videos,datas){
+    var hoje=hojeBRT(), lista=videos.map(function(x,i){ return {v:x,i:i,d:(datas&&datas[x.id])||(x.publicado||'').slice(0,10)}; });
+    lista.sort(function(a,b){ return a.d<b.d?1:a.d>b.d?-1:a.i-b.i; });
+    for(var k=0;k<lista.length;k++) if(lista[k].d && lista[k].d<hoje) return lista[k].v;
+    return lista.length?lista[0].v:null;
+  }
+  (function(){
+    var card=document.getElementById('hoje'); if(!card) return;
+    function limpa(t){ return (t||'').replace(/\s*\|\s*Prosa Pública\s*$/,''); }
+    function frase(d){ d=(d||'').replace(/https?:\/\/\S+/g,'').replace(/\s+/g,' ').trim();
+      var m=/^(.{20,160}?[.!?])(\s|$)/.exec(d); return m?m[1]:(d.length>140?d.slice(0,140).replace(/\s\S*$/,'')+'…':d); }
+    Promise.all([j('dados/youtube.json').catch(function(){ return null; }), j('dados/paginas.json').catch(function(){ return {}; })]).then(function(r){
+      var y=r[0]||{}, pg=r[1]||{}, slugs=pg.slugs||{};
+      var v=destaqueDe((y.videos||[]).filter(function(x){return !x.short}), pg.datas); if(!v) return;
+      var im=document.getElementById('hojeImg'); im.innerHTML='';
+      var i=el('img'); i.alt=''; i.src='https://i.ytimg.com/vi/'+v.id+'/mqdefault.jpg'; im.appendChild(i);
+      document.getElementById('hojeTit').textContent=limpa(v.titulo);
+      var f=document.getElementById('hojeFrase'), fr=frase(v.descricao); f.textContent=fr; f.hidden=!fr;
+      card.href=slugs[v.id]?'/programas/'+slugs[v.id]+'/':v.link;
+      card.onclick=function(){ try{ gtag('event','entrevista_destaque',{video:v.id}); }catch(e){} };
+      card.hidden=false;
+    });
+  })();
 
   var QCOR={'Decidiram por você':'p-cobra','Pra onde foi o dinheiro?':'p-cobra','Notícia mais absurda da semana':'p-leve'};
   j('dados/conversa.json').then(function(c){
