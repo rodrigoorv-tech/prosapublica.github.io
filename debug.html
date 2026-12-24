@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) · Google Analytics do Prosa Pública -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BEKKZ7PJBT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BEKKZ7PJBT');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Prosa Pública: programa sobre Jataí, com gente, música, histórias e a cidade explicada. De segunda a sexta, das 16h às 18h, na Rádio Jataí Goiás.">
+<title>Prosa Pública · o programa sobre Jataí, na Rádio Jataí Goiás</title>
+<link rel="canonical" href="https://prosapublica.com.br/">
+<meta name="theme-color" content="#12372A">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/media/icone-180.png">
+<meta property="og:site_name" content="Prosa Pública">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Prosa Pública · a conversa que Jataí precisa ter">
+<meta property="og:description" content="Gente da cidade, decisões da Câmara e da prefeitura e o dinheiro público explicado. De segunda a sexta, das 16h às 18h, na Rádio Jataí Goiás.">
+<meta property="og:url" content="https://prosapublica.com.br/">
+<meta property="og:image" content="https://prosapublica.com.br/media/og-prosa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"RadioSeries","name":"Prosa Pública","url":"https://prosapublica.com.br/","description":"Programa sobre Jataí, Goiás: gente da cidade, decisões da Câmara e da prefeitura e o dinheiro público explicado. De segunda a sexta, das 16h às 18h, na Rádio Jataí Goiás.","inLanguage":"pt-BR","image":"https://prosapublica.com.br/media/og-prosa.jpg","sameAs":["https://www.instagram.com/prosapublica/","https://www.youtube.com/@ProsaPublica"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: faixa verde de abertura com player ao vivo, depois seções claras em coluna única de ~68rem */
+:root{
+  --cerrado:#12372A; --cerrado-2:#1E4A39; --ipe:#F5B700; --terra:#C2462B; --calcada:#F4F2EC;
+  --bg:#FFFFFF; --surface:#F4F2EC; --fg:#16201B; --muted:#4E5A53; --line:#DEDACF;
+  --on-dark:#FFFFFF; --on-dark-muted:#CFDDD5; --chip-fg:#12372A;
+  --display:'Bricolage Grotesque', 'Arial Black', system-ui, sans-serif;
+  --body:'Work Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1713; --surface:#16231D; --fg:#ECEFEA; --muted:#A9B8AF; --line:#2A3A32; --chip-fg:#12372A; color-scheme:dark }}
+:root[data-theme="dark"]{ --bg:#0E1713; --surface:#16231D; --fg:#ECEFEA; --muted:#A9B8AF; --line:#2A3A32; --chip-fg:#12372A; color-scheme:dark }
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:1.0625rem;line-height:1.6}
+.wrap{max-width:68rem;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ipe);outline-offset:3px;border-radius:6px}
+
+/* Abertura */
+.hero{background:var(--cerrado);color:var(--on-dark)}
+.hero .wrap{padding-block:clamp(24px,4vw,40px) clamp(48px,7vw,88px);display:flex;flex-direction:column;gap:clamp(40px,6vw,72px)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand b{font-family:var(--display);font-weight:800;font-size:1.35rem;line-height:.95}
+.brand b span{color:var(--ipe);display:block}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:20px;flex-wrap:wrap;font-weight:500}
+.nav ul a{text-decoration:none;color:var(--on-dark-muted)} .nav ul a:hover{color:var(--on-dark)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:start}
+.hero-dir{display:flex;flex-direction:column;gap:16px}
+.hero h1{font-size:clamp(2.75rem,min(8vw,11vh),5.75rem);font-weight:800;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--ipe)}
+.hoje{display:flex;flex-direction:column;gap:12px;background:var(--cerrado-2);border:1px solid #2F5E4B;border-radius:16px;padding:12px;text-decoration:none;color:#fff}
+.hoje:hover{border-color:var(--ipe)}
+.hoje-img{width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#0B2E1C;display:block}
+.hoje-img img{width:100%;height:100%;object-fit:cover;display:block}
+.hoje-txt{display:flex;flex-direction:column;gap:4px;min-width:0;padding:0 4px 4px}
+.hoje-txt small{font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ipe)}
+.hoje-txt b{font-family:var(--display);font-weight:800;font-size:1.3rem;line-height:1.15}
+.hoje-frase{color:var(--on-dark-muted);font-size:.95rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hoje-txt em{font-style:normal;font-weight:600;color:var(--ipe)}
+.canal-wa{display:inline-flex;align-self:flex-start;align-items:center;gap:10px;margin-top:24px;min-height:48px;padding:0 20px;border-radius:12px;background:#25D366;color:#0B2E1C;font-weight:600;text-decoration:none}
+.canal-wa::before{content:"";width:10px;height:10px;border-radius:50%;background:#0B2E1C}
+.hero p.lede{margin:24px 0 0;font-size:1.25rem;color:var(--on-dark-muted);max-width:34ch}
+.onair{background:var(--cerrado-2);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:18px}
+.onair .tag{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:var(--terra);color:#fff;font-weight:600;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.onair .tag i{width:8px;height:8px;border-radius:50%;background:#fff}
+.onair.playing .tag i{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+.when{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.when div{border-top:1px solid #2F5E4B;padding-top:10px}
+.when small{display:block;color:var(--on-dark-muted);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+.when strong{font-family:var(--display);font-size:1.5rem}
+.play{display:flex;align-items:center;gap:14px;background:var(--ipe);color:var(--cerrado);border:0;border-radius:14px;padding:14px 18px;font:600 1.05rem var(--body);cursor:pointer;min-height:56px}
+.play:hover{filter:brightness(1.05)}
+.play svg{flex-shrink:0}
+.fallback{font-size:.9rem;color:var(--on-dark-muted);margin:0}
+.fallback a{color:var(--ipe)}
+
+/* Seções */
+section.block .wrap{padding-block:clamp(56px,8vw,96px)}
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+h2{font-size:clamp(2rem,4.5vw,3rem);font-weight:800;letter-spacing:-.015em}
+.intro{margin:16px 0 0;max-width:60ch;color:var(--muted)}
+.quadros{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.q{border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.q .pill,.ct .pill{align-self:flex-start;font-size:.78rem;font-weight:600;padding:5px 12px;border-radius:999px}
+.p-cobra{background:var(--terra);color:#fff} .p-voz{background:var(--cerrado);color:#fff} .p-leve{background:var(--ipe);color:var(--chip-fg)}
+.q h3{font-size:1.45rem;font-weight:800}
+.q p{margin:0;color:var(--muted)}
+
+.alt{background:var(--surface)}
+.roteiro{margin-top:40px;overflow-x:auto}
+.roteiro table{width:100%;border-collapse:collapse;min-width:520px;font-variant-numeric:tabular-nums}
+.roteiro th,.roteiro td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.roteiro th{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.roteiro td:first-child{font-weight:600;white-space:nowrap}
+.roteiro td b{font-weight:600}
+
+.pauta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:start}
+.pauta ol{margin:24px 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:10px}
+.form{background:var(--surface);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.form label{font-weight:600;font-size:.95rem}
+.form input,.form textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;width:100%;box-sizing:border-box}
+.form textarea{min-height:120px;resize:vertical}
+.btn{align-self:flex-start;background:var(--cerrado);color:#fff;border:0;border-radius:12px;padding:13px 20px;font:600 1rem var(--body);cursor:pointer;min-height:48px}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.out{display:flex;flex-direction:column;gap:10px}
+.out pre{white-space:pre-wrap;margin:0;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:12px;font:inherit;font-size:.95rem}
+.zap{font-variant-numeric:tabular-nums;font-weight:600}
+
+.eps{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.ep{border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.ep .thumb{aspect-ratio:16/9;max-width:100%;background:var(--cerrado);display:flex;align-items:flex-end;padding:16px;box-sizing:border-box;color:#fff;font-family:var(--display);font-weight:800;font-size:1.3rem;line-height:1.05}
+.ep:nth-child(2) .thumb{background:var(--terra)} .ep:nth-child(3) .thumb{background:var(--ipe);color:var(--cerrado)}
+.ep .meta{padding:14px 16px;color:var(--muted);font-size:.95rem}
+
+.vids{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;align-items:start}
+.ig{min-width:0}.ig iframe{max-width:100%!important;min-width:0!important}
+.ig-fb{display:block;position:relative;text-decoration:none;border-radius:18px;overflow:hidden;background:var(--cerrado)}
+.ig-fb img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.ig-fb span{position:absolute;left:16px;bottom:16px;background:var(--ipe);color:var(--cerrado);font-weight:600;padding:8px 14px;border-radius:999px}
+.ig-fb.txt{aspect-ratio:9/14;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;color:#fff}
+.ig-fb.txt em{font-style:normal;align-self:flex-start;background:var(--ipe);color:var(--cerrado);font-weight:600;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.ig-fb.txt strong{font-family:var(--display);font-size:1.6rem;line-height:1.05}
+.ig-fb.txt small{color:var(--on-dark-muted);font-size:.95rem}
+.ig-fb.txt span{position:static;align-self:flex-start;margin-top:6px}
+h3.sub{font-size:1.4rem;font-weight:800;margin:56px 0 0}
+.mais{margin:28px 0 0}.mais a{text-decoration:none;color:var(--muted)}.mais b{color:var(--fg);font-family:var(--display)}
+.vid{margin:0;display:flex;flex-direction:column;gap:10px}
+.vid video{width:100%;max-width:100%;aspect-ratio:9/16;border-radius:18px;background:var(--cerrado);display:block}
+.vid figcaption{color:var(--muted);font-size:.95rem}
+.vid figcaption b{display:block;color:var(--fg);font-family:var(--display);font-size:1.2rem}
+.vid.more{aspect-ratio:9/16;max-width:100%;border-radius:18px;background:var(--cerrado);color:#fff;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;box-sizing:border-box}
+.vid.more span{color:var(--on-dark-muted)} .vid.more b{font-family:var(--display);font-size:1.6rem;color:var(--ipe)}
+
+.aviso{margin:0;background:var(--ipe);color:var(--cerrado);font-weight:600;border-radius:12px;padding:10px 14px}
+.onair.live .tag i{animation:pulse 1.2s ease-in-out infinite}
+.progs{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.prog{border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;background:var(--bg);min-width:0}
+.prog time{font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.prog h3{font-size:1.3rem;font-weight:800;line-height:1.1}
+.prog p{margin:0;color:var(--muted)}
+.prog.next{background:var(--cerrado);border-color:var(--cerrado);color:#fff}
+.prog.next time{color:var(--ipe)} .prog.next p{color:var(--on-dark-muted)}
+.yt{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:20px}
+.ytc{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+.ytc .frame{position:relative;aspect-ratio:16/9;max-width:100%;border-radius:16px;overflow:hidden;background:var(--cerrado)}
+.ytc .frame.vert{aspect-ratio:9/16}
+.ytc button{all:unset;cursor:pointer;position:absolute;inset:0;display:block}
+.ytc button img{width:100%;height:100%;object-fit:cover;display:block}
+.ytc button span{position:absolute;left:12px;bottom:12px;background:var(--ipe);color:var(--cerrado);font-weight:600;padding:6px 12px;border-radius:999px;font-size:.9rem}
+.ytc button:focus-visible{outline:3px solid var(--ipe);outline-offset:-3px}
+.ytc iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ytc figcaption{font-weight:600;line-height:1.3}
+.ytc figcaption small{display:block;font-weight:400;color:var(--muted);margin-top:4px}
+.stamp{font-size:.85rem}
+.conv{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
+.ct{border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px;background:var(--bg);min-width:0}
+.ct .top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.ct .n{font-family:var(--display);font-weight:800;font-size:1.05rem;color:var(--terra)}
+.ct h3{font-size:1.3rem;font-weight:800;line-height:1.15}
+.ct p{margin:0;color:var(--muted)}
+.ct blockquote{margin:0;border-left:3px solid var(--ipe);padding:2px 0 2px 12px;font-size:.98rem}
+.ct a.ver{margin-top:auto;font-weight:600;color:var(--fg);text-decoration:none;border-top:1px solid var(--line);padding-top:12px}
+.ct a.ver:hover{text-decoration:underline}
+section.tv .wrap{padding-block:clamp(40px,6vw,72px)}
+.feat{margin:28px 0 0;display:flex;flex-direction:column;gap:14px}
+.feat .frame{position:relative;aspect-ratio:16/9;max-width:100%;border-radius:20px;overflow:hidden;background:#000}
+.feat .frame button{all:unset;cursor:pointer;position:absolute;inset:0;display:block}
+.feat .frame img{width:100%;height:100%;object-fit:cover;display:block}
+.feat .frame .pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:var(--ipe);display:grid;place-items:center;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.feat .frame button:focus-visible{outline:3px solid var(--ipe);outline-offset:-3px}
+.feat iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.feat figcaption b{display:block;font-family:var(--display);font-size:clamp(1.25rem,2.6vw,1.75rem);line-height:1.15}
+.feat figcaption small{display:block;color:var(--muted);margin-top:6px}
+.feat figcaption .pag{display:inline-block;margin-top:8px;font-weight:600}
+h3.sub.small{font-size:1.15rem;margin-top:40px}
+.mini{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:16px}
+.mini button{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:8px;min-width:0}
+.mini button img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block;background:var(--cerrado)}
+.mini button span{font-weight:600;font-size:.95rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mini button small{color:var(--muted);font-size:.85rem}
+.mini button[aria-current="true"] img{outline:3px solid var(--ipe);outline-offset:2px}
+.mini button:focus-visible{outline:3px solid var(--ipe);outline-offset:4px;border-radius:12px}
+@media (max-width:640px){.mini{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.mini button{flex:0 0 62%;scroll-snap-align:start}}
+.canais{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px}
+.canal{display:flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 16px;min-width:0}
+.canal small{color:var(--muted);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+.canal b{font-variant-numeric:tabular-nums}
+.canal:hover{border-color:var(--cerrado)}
+.form .row{display:flex;flex-wrap:wrap;gap:10px}
+.alt .form{background:var(--bg);border:1px solid var(--line)}
+.fine{margin:0;font-size:.9rem;color:var(--muted)}
+.slot{margin-block:clamp(16px,3vw,28px)}
+.slot:empty{display:none}
+.slot .vago{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;border:1px dashed var(--line);border-radius:16px;padding:16px 20px;text-decoration:none;color:var(--muted);background:transparent}
+.slot .vago b{color:var(--fg);font-weight:600}
+.slot .vago span.ir{font-weight:600;color:var(--fg);white-space:nowrap}
+.slot .vago:hover{border-color:var(--ipe)}
+.slot .marca{display:flex;align-items:center;gap:16px;border:1px solid var(--line);border-radius:16px;padding:14px 20px;text-decoration:none;color:var(--fg)}
+.slot .marca small{display:block;color:var(--muted);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}
+.slot .marca img{height:44px;width:auto;max-width:140px;object-fit:contain}
+.apoio{background:var(--surface)}
+.apoio-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:start}
+.apoio .nota{margin:16px 0 24px;font-size:.95rem;color:var(--fg);border-left:3px solid var(--ipe);padding-left:12px;max-width:52ch}
+.formas{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.formas li{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.formas b{font-family:var(--display);font-size:1.1rem}
+.formas span{color:var(--muted)}
+.fcont a{white-space:nowrap}
+footer{background:var(--cerrado);color:var(--on-dark-muted)}
+footer .wrap{padding-block:40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center}
+footer a{color:var(--ipe)}
+
+@media (min-width:821px){
+  .hero .wrap{padding-block:clamp(20px,3vw,32px) clamp(32px,4vw,56px);gap:clamp(28px,4vw,48px)}
+  .onair{padding:14px 16px;gap:12px;border-radius:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  .onair .tag{grid-column:1/-1;justify-self:start}
+  .onair .when{gap:16px}
+  .onair .when div{border-top:0;padding-top:0}
+  .onair .when strong{font-size:1.1rem}
+  .onair .play{min-height:44px;padding:8px 14px;font-size:.95rem}
+  .onair .fallback,.onair .aviso{grid-column:1/-1}
+}
+@media (min-width:821px) and (max-height:720px){
+  .hoje-frase{display:none}
+  .hero h1{font-size:clamp(2.75rem,min(8vw,10vh),5.75rem)}
+}
+@media (max-width:820px){
+  .hero-grid,.pauta,.apoio-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-grid{gap:24px}
+  .hero-esq,.hero-dir{display:contents}
+  .hero-txt{order:1} .hoje{order:2;max-width:34rem} .canal-wa{order:3;margin-top:0;justify-self:start} .onair{order:4;margin-top:16px}
+  .nav ul{gap:14px;font-size:.95rem}
+}
+</style>
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav" aria-label="Principal">
+      <a class="brand" href="#topo" id="topo" aria-label="Prosa Pública, início">
+        <svg width="52" height="44" viewBox="0 0 132 112" aria-hidden="true">
+          <path d="M14 8h66a10 10 0 0 1 10 10v38a10 10 0 0 1-10 10H40L22 82V66h-8A10 10 0 0 1 4 56V18A10 10 0 0 1 14 8z" fill="#F5B700"/>
+          <path d="M58 40h60a10 10 0 0 1 10 10v34a10 10 0 0 1-10 10h-8v14L94 94H58a10 10 0 0 1-10-10V50a10 10 0 0 1 10-10z" fill="#C2462B"/>
+          <circle cx="74" cy="67" r="5" fill="#fff"/><circle cx="88" cy="67" r="5" fill="#fff"/><circle cx="102" cy="67" r="5" fill="#fff"/>
+        </svg>
+        <b>prosa<span>pública</span></b>
+      </a>
+      <ul>
+        <li><a href="#assista-yt">Vídeos</a></li>
+        <li><a href="#programas">Programas</a></li>
+        <li><a href="#conversa">Comentários</a></li>
+        <li><a href="#quadros">Quadros</a></li>
+        <li><a href="#pauta">Fale com o Prosa</a></li>
+        <li><a href="#assista">Cortes</a></li>
+        <li><a href="/programas/">Entrevistas</a></li>
+        <li><a href="/fiscalizacao/">Fiscalização</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero-grid">
+      <div class="hero-esq">
+        <div class="hero-txt">
+          <h1>A conversa que <em>Jataí</em> precisa ter.</h1>
+          <p class="lede">Um programa sobre Jataí: a gente, a música, as histórias e o que acontece na cidade. Tudo explicadinho, sem enrolação.</p>
+        </div>
+        <a class="canal-wa" href="https://whatsapp.com/channel/0029Vb9p6kCJENxznOWoCd0M" target="_blank" rel="noopener">Siga o Prosa no WhatsApp</a>
+      </div>
+
+      <div class="hero-dir">
+      <a class="hoje" id="hoje" href="/programas/" hidden>
+        <span class="hoje-img" id="hojeImg"></span>
+        <span class="hoje-txt"><small id="hojeTag">Entrevista completa</small><b id="hojeTit"></b><span class="hoje-frase" id="hojeFrase"></span><em id="hojeBtn">Assistir à entrevista →</em></span>
+      </a>
+      <div class="onair" id="onair">
+        <span class="tag"><i></i><span id="statusTxt">Rádio Jataí Goiás</span></span>
+        <p class="aviso" id="aviso" hidden></p>
+        <div class="when">
+          <div><small>Dias</small><strong>Seg a Sex</strong></div>
+          <div><small>Horário</small><strong>16h às 18h</strong></div>
+        </div>
+        <button class="play" id="playBtn" type="button" aria-pressed="false">
+          <svg id="icoPlay" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#12372A"/><path d="M10 8l6 4-6 4z" fill="#F5B700"/></svg>
+          <svg id="icoPause" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" hidden><circle cx="12" cy="12" r="12" fill="#12372A"/><rect x="8.5" y="7.5" width="2.5" height="9" fill="#F5B700"/><rect x="13" y="7.5" width="2.5" height="9" fill="#F5B700"/></svg>
+          <span id="playLabel">Ouvir a rádio agora</span>
+        </button>
+        <p class="fallback" id="fallback" hidden>O player não abriu aqui. <a href="https://radiojataigoiasavozdosudoestegoiano.com/" target="_blank" rel="noopener">Ouça pelo site da rádio</a>.</p>
+        <audio id="radio" preload="none" src="https://servidor22-3.brlogic.com:7020/live?source=prosapublica"></audio>
+      </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="block tv" id="assista-yt" hidden>
+    <div class="wrap">
+      <p class="eyebrow">Assista</p>
+      <h2>Mais entrevistas do Prosa.</h2>
+      <figure class="feat" id="feat">
+        <div class="frame" id="featFrame"></div>
+        <figcaption><b id="featTit"></b><small id="featData"></small><a id="featPag" class="pag" href="/programas/" hidden>Abrir a página da entrevista →</a></figcaption>
+      </figure>
+      <h3 class="sub small">Entrevistas anteriores</h3>
+      <div class="mini" id="miniList"></div>
+      <p class="mais"><a href="/programas/">Todas as entrevistas, com a página de cada uma: <b>ver a lista</b></a></p>
+      <p class="mais"><a id="ytMais" href="https://www.youtube.com/@ProsaPublica" target="_blank" rel="noopener">Todas as entrevistas no YouTube: <b>@ProsaPublica</b></a></p>
+    </div>
+  </section>
+
+  <div class="wrap"><aside class="slot" data-slot="video" aria-label="Espaço de apoio"></aside></div>
+
+  <section class="block alt" id="programas" hidden>
+    <div class="wrap">
+      <p class="eyebrow">No ar</p>
+      <h2>Os últimos programas.</h2>
+      <p class="intro">O que passou pelo Prosa nos últimos dias. Perdeu? Os cortes e as entrevistas completas estão logo abaixo.</p>
+      <div class="progs" id="progs"></div>
+    </div>
+  </section>
+
+  <section class="block" id="conversa" hidden>
+    <div class="wrap">
+      <p class="eyebrow" id="convSemana">A conversa da semana</p>
+      <h2>O que Jataí está comentando.</h2>
+      <p class="intro">Os assuntos do Prosa que mais renderam comentários no Instagram nos últimos sete dias, e o que as pessoas estão dizendo sobre cada um.</p>
+      <div class="conv" id="convList"></div>
+    </div>
+  </section>
+
+  <section class="block alt" id="quadros">
+    <div class="wrap">
+      <p class="eyebrow">Os quadros</p>
+      <h2>Cada programa tem seu ritmo.</h2>
+      <p class="intro">Entre uma música e outra, quadros fixos que explicam, perguntam e também fazem rir.</p>
+      <div class="quadros">
+        <article class="q"><span class="pill p-voz">Entrevista</span><h3>Gente de Jataí</h3><p>Uma conversa com quem faz a cidade: a história, o trabalho e o que essa pessoa vê de Jataí.</p></article>
+        <article class="q"><span class="pill p-cobra">Decisões</span><h3>Decidiram por você</h3><p>O que a Câmara, a prefeitura e outros órgãos decidiram na semana, e como isso muda a sua vida.</p></article>
+        <article class="q"><span class="pill p-cobra">Dinheiro público</span><h3>Pra onde foi o dinheiro?</h3><p>Um gasto público traduzido para o dia a dia: quanto custou, quem pagou e o que entregou.</p></article>
+        <article class="q"><span class="pill p-voz">Pergunta</span><h3>A pergunta que ninguém fez</h3><p>Uma pergunta direta a quem decide. Se não houver resposta, ela volta no programa seguinte.</p></article>
+        <article class="q"><span class="pill p-voz">Ouvinte</span><h3>Pauta do ouvinte</h3><p>Um problema enviado por você, acompanhado no ar até alguém resolver.</p></article>
+        <article class="q"><span class="pill p-leve">Leve</span><h3>Notícia mais absurda da semana</h3><p>O fato mais inacreditável de Jataí e da região, comentado com humor.</p></article>
+        <article class="q"><span class="pill p-voz">Música</span><h3>A música da prosa</h3><p>MPB e artistas que merecem ser ouvidos, o pedido do ouvinte e a escolha do convidado.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="hora">
+    <div class="wrap">
+      <p class="eyebrow">Como é uma tarde de Prosa</p>
+      <h2 id="hora">Duas horas de rádio, com muita música no meio.</h2>
+      <p class="intro">Um roteiro típico. Os quadros se revezam ao longo da semana.</p>
+      <div class="roteiro">
+        <table>
+          <thead><tr><th>Hora</th><th>O que acontece</th></tr></thead>
+          <tbody>
+            <tr><td>16h</td><td><b>Abertura</b><br><span style="color:var(--muted)">O tema do dia e o que vem por aí</span></td></tr>
+            <tr><td>16h10</td><td><b>Música e recados</b><br><span style="color:var(--muted)">Pedidos e áudios dos ouvintes</span></td></tr>
+            <tr><td>16h30</td><td><b>Quadro do dia</b><br><span style="color:var(--muted)">Decidiram por você, Pra onde foi o dinheiro? ou A pergunta que ninguém fez</span></td></tr>
+            <tr><td>17h</td><td><b>Gente de Jataí</b><br><span style="color:var(--muted)">A conversa com o convidado</span></td></tr>
+            <tr><td>17h30</td><td><b>Pauta do ouvinte</b><br><span style="color:var(--muted)">Um problema da cidade, enviado por você</span></td></tr>
+            <tr><td>17h45</td><td><b>Notícia mais absurda</b><br><span style="color:var(--muted)">O momento leve do dia</span></td></tr>
+            <tr><td>17h55</td><td><b>Encerramento</b><br><span style="color:var(--muted)">Resumo e o que vem amanhã</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="pauta">
+    <div class="wrap pauta">
+      <div>
+        <p class="eyebrow">Participe</p>
+        <h2>Mande sua pauta.</h2>
+        <p class="intro">Buraco que não fecha, posto sem médico, obra parada, decisão que ninguém explicou. Se é assunto de Jataí, pode virar prosa.</p>
+        <ol>
+          <li>Escreva o problema e o bairro.</li>
+          <li>Toque em <b>Enviar pelo WhatsApp</b>: a mensagem já vai pronta.</li>
+          <li>Se preferir, mande pelo direct do Instagram.</li>
+        </ol>
+        <div class="canais">
+          <a class="canal" href="https://wa.me/5564992841210" target="_blank" rel="noopener"><small>WhatsApp do Prosa</small><b>(64) 99284-1210</b></a>
+          <a class="canal" href="https://ig.me/m/prosapublica" target="_blank" rel="noopener"><small>Direct do Instagram</small><b>@prosapublica</b></a>
+        </div>
+      </div>
+      <form class="form" id="pautaForm" novalidate>
+        <label for="bairro">Bairro</label>
+        <input id="bairro" name="bairro" type="text" placeholder="Ex.: Vila Fátima" autocomplete="off">
+        <label for="assunto">Qual é o problema?</label>
+        <textarea id="assunto" name="assunto" placeholder="Conte o que está acontecendo, desde quando e quem já foi avisado."></textarea>
+        <button class="btn" type="submit">Enviar pelo WhatsApp</button>
+        <div class="out" id="out" hidden>
+          <p class="fine">Se o WhatsApp não abriu, copie a mensagem e mande para (64) 99284-1210 ou pelo direct do Instagram.</p>
+          <pre id="msg"></pre>
+          <div class="row"><button class="btn ghost" type="button" id="copyBtn">Copiar mensagem</button>
+          <a class="btn ghost" href="https://ig.me/m/prosapublica" target="_blank" rel="noopener" style="text-decoration:none">Abrir o direct</a></div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="block" id="assista">
+    <div class="wrap">
+      <p class="eyebrow">Cortes</p>
+      <h2>Os melhores momentos.</h2>
+      <p class="intro">Os cortes mais recentes do programa no Instagram.</p>
+      <div class="vids" id="igList"></div>
+      <p class="mais"><a href="https://www.instagram.com/prosapublica/" target="_blank" rel="noopener">Ver tudo no Instagram: <b>@prosapublica</b></a></p>
+    </div>
+  </section>
+  <div class="wrap"><aside class="slot" data-slot="cortes" aria-label="Espaço de apoio"></aside></div>
+
+  <section class="block apoio" id="anuncie">
+    <div class="wrap apoio-grid">
+      <div>
+        <p class="eyebrow">Apoie e divulgue</p>
+        <h2>Sua marca na conversa da cidade.</h2>
+        <p class="intro">O Prosa é feito em Jataí, para Jataí, de segunda a sexta. Comércios, profissionais e instituições da cidade podem estar ao lado do programa e falar com quem acompanha o que acontece por aqui.</p>
+        <p class="nota">O apoio não compra pauta: a linha editorial e a fiscalização seguem independentes.</p>
+        <a class="btn" id="apoioBtn" href="https://wa.me/5564992841210?text=Ol%C3%A1!%20Quero%20saber%20como%20divulgar%20minha%20marca%20no%20Prosa%20P%C3%BAblica." target="_blank" rel="noopener" style="text-decoration:none">Conversar pelo WhatsApp</a>
+        <p class="nota"><a href="/midia-kit/">Ver o mídia kit, com audiência e formas de apoio →</a></p>
+      </div>
+      <ul class="formas">
+        <li><b>Na rádio</b><span>Chamadas e menção de apoio durante o programa, das 16h às 18h.</span></li>
+        <li><b>Num quadro</b><span>Apresente um quadro fixo, como o Gente de Jataí ou a música da prosa.</span></li>
+        <li><b>No ao vivo</b><span>Sua marca na tela da transmissão no Instagram.</span></li>
+        <li><b>Aqui no site</b><span>Os espaços de apoio desta página, com link para o seu negócio.</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Prosa Pública · Jataí, Goiás · Seg a sex, 16h às 18h, na Rádio Jataí Goiás</span>
+    <span class="stamp" id="stamp"></span>
+    <span class="fcont"><a href="https://wa.me/5564992841210" target="_blank" rel="noopener">WhatsApp (64) 99284-1210</a> · <a href="https://www.instagram.com/prosapublica/" target="_blank" rel="noopener">@prosapublica</a> · <a href="https://whatsapp.com/channel/0029Vb9p6kCJENxznOWoCd0M" target="_blank" rel="noopener">Canal no WhatsApp</a> · <a href="/programas/">Entrevistas</a> · <a href="/fiscalizacao/">Fiscalização</a> · <a href="/midia-kit/">Mídia kit</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var audio=document.getElementById('radio'), btn=document.getElementById('playBtn'),
+      label=document.getElementById('playLabel'), box=document.getElementById('onair'),
+      fb=document.getElementById('fallback'), ip=document.getElementById('icoPlay'), ipa=document.getElementById('icoPause');
+  function setState(on){
+    btn.setAttribute('aria-pressed', on?'true':'false');
+    label.textContent = on ? 'Pausar' : 'Ouvir a rádio agora';
+    ip.hidden=on; ipa.hidden=!on; box.classList.toggle('playing', on);
+  }
+  function fail(){ setState(false); fb.hidden=false; }
+  btn.addEventListener('click', function(){
+    if(!audio.paused){ audio.pause(); setState(false); return; }
+    label.textContent='Conectando…';
+    try{
+      var p=audio.play();
+      if(p && p.then){ p.then(function(){ setState(true); }).catch(fail); } else { setState(true); }
+    }catch(e){ fail(); }
+  });
+  audio.addEventListener('error', fail);
+
+  /* ---------- Status do programa (horário de Brasília) ---------- */
+  var DIAS=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+  function agoraBR(){
+    var p={}; new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',weekday:'short',hour:'numeric',minute:'numeric',hour12:false,year:'numeric',month:'2-digit',day:'2-digit'})
+      .formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
+    return {dow:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday), min:(+p.hour%24)*60+(+p.minute), iso:p.year+'-'+p.month+'-'+p.day};
+  }
+  var st=document.getElementById('statusTxt');
+  function status(){
+    var n=agoraBR(), util=n.dow>=1&&n.dow<=5;
+    if(util && n.min>=960 && n.min<1080){ st.textContent='Ao vivo agora · Rádio Jataí Goiás'; box.classList.add('live'); return; }
+    box.classList.remove('live');
+    var txt;
+    if(util && n.min<960) txt='hoje, às 16h';
+    else { var k=1; while([0,6].indexOf((n.dow+k)%7)>=0) k++; txt=(k===1?'amanhã':DIAS[(n.dow+k)%7])+', às 16h'; }
+    st.textContent='Próximo programa: '+txt;
+  }
+  status(); setInterval(status,60000);
+
+  /* ---------- Dados que se atualizam sozinhos ---------- */
+  function j(u){ return fetch(u+'?v='+Date.now()).then(function(r){ if(!r.ok) throw 0; return r.json(); }); }
+  function el(t,c,txt){ var e=document.createElement(t); if(c) e.className=c; if(txt!=null) e.textContent=txt; return e; }
+  function dataBR(iso){ if(!iso) return ''; var d=new Date(iso.length===10?iso+'T12:00:00-03:00':iso);
+    var t=d.toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo',weekday:'long',day:'numeric',month:'long'}); return t; }
+  var mais=[];
+
+  function slots(lista){
+    var ap=(lista||[]), i=0;
+    [].forEach.call(document.querySelectorAll('.slot'),function(s){
+      s.innerHTML=''; var x=ap.length?ap[i++%ap.length]:null;
+      if(x&&x.nome){ var a=el('a','marca'); a.href=x.link||'#'; a.target='_blank'; a.rel='noopener';
+        if(x.logo){ var im=el('img'); im.src=x.logo; im.alt=x.nome; a.appendChild(im); }
+        var t=el('div'); t.appendChild(el('small','','Apoio')); t.appendChild(el('b','',x.nome)); if(x.frase) t.appendChild(el('div','',x.frase)); a.appendChild(t); s.appendChild(a); }
+      else { var v=el('a','vago'); v.href='#anuncie';
+        var t=el('span'); t.appendChild(el('b','','Este espaço pode ser da sua marca. ')); t.appendChild(document.createTextNode('Apoie o programa que conta Jataí.'));
+        v.appendChild(t); v.appendChild(el('span','ir','Saiba como →')); s.appendChild(v); }
+    });
+  }
+  slots([]);
+  j('dados/config.json').then(function(c){
+    slots(c.apoiadores);
+    if(c.aviso){ var a=document.getElementById('aviso'); a.textContent=c.aviso; a.hidden=false; }
+  }).catch(function(){});
+
+  j('dados/central.json').then(function(c){
+    var box2=document.getElementById('progs'), n=0;
+    if(c.proximo && c.proximo.titulo){
+      var a=el('article','prog next'); a.appendChild(el('time','', 'Próximo · '+dataBR(c.proximo.data)));
+      a.appendChild(el('h3','',c.proximo.titulo)); if(c.proximo.convidado) a.appendChild(el('p','',c.proximo.convidado));
+      box2.appendChild(a); n++;
+    }
+    (c.programas||[]).slice(0,6).forEach(function(p){
+      var a=el('article','prog'); a.appendChild(el('time','',dataBR(p.data)));
+      a.appendChild(el('h3','',p.titulo)); if(p.convidado) a.appendChild(el('p','',p.convidado));
+      box2.appendChild(a); n++;
+    });
+    if(n) document.getElementById('programas').hidden=false;
+    if(c.atualizado) mais.push(c.atualizado); stamp();
+  }).catch(function(){});
+
+  Promise.all([j('dados/youtube.json'), j('dados/paginas.json').catch(function(){ return {}; })]).then(function(r){
+    var y=r[0], pg=r[1]||{};
+    var v=(y.videos||[]).filter(function(x){return !x.short});
+    /* A entrevista do card do topo não se repete aqui. */
+    var dest=destaqueDe(v,pg.datas); if(dest) v=v.filter(function(x){return x.id!==dest.id});
+    if(!v.length) return;
+    var fr=document.getElementById('featFrame'), tit=document.getElementById('featTit'), dt=document.getElementById('featData'), mini=document.getElementById('miniList');
+    function limpa(t){ return t.replace(/\s*\|\s*Prosa Pública\s*$/,''); }
+    var pag=document.getElementById('featPag'), slugs=pg.slugs||{};
+    var atual=null;
+    function liga(x){ var s=slugs[x.id]; if(s){ pag.href='/programas/'+s+'/'; pag.hidden=false; } else pag.hidden=true; }
+    function mostra(x,tocar){
+      atual=x; liga(x);
+      tit.textContent=limpa(x.titulo); dt.textContent=dataBR(x.publicado);
+      fr.innerHTML='';
+      if(tocar){ var i=document.createElement('iframe'); i.src='https://www.youtube-nocookie.com/embed/'+x.id+'?autoplay=1&rel=0'; i.allow='autoplay; encrypted-media; picture-in-picture'; i.allowFullscreen=true; i.title=x.titulo; fr.appendChild(i); return; }
+      var b=el('button'); b.type='button'; b.setAttribute('aria-label','Assistir: '+x.titulo);
+      var img=el('img'); img.alt=''; img.src='https://i.ytimg.com/vi/'+x.id+'/maxresdefault.jpg';
+      img.onerror=function(){ this.onerror=null; this.src='https://i.ytimg.com/vi/'+x.id+'/hqdefault.jpg'; };
+      var pl=el('span','pl'); pl.innerHTML='<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="#12372A"/></svg>';
+      b.appendChild(img); b.appendChild(pl); b.addEventListener('click',function(){ mostra(x,true); }); fr.appendChild(b);
+    }
+    mostra(v[0],false);
+    v.slice(1).forEach(function(x){
+      var b=el('button'); b.type='button';
+      var img=el('img'); img.loading='lazy'; img.alt=''; img.src='https://i.ytimg.com/vi/'+x.id+'/mqdefault.jpg';
+      b.appendChild(img); b.appendChild(el('span','',limpa(x.titulo))); b.appendChild(el('small','',dataBR(x.publicado)));
+      b.addEventListener('click',function(){ [].forEach.call(mini.children,function(c){c.removeAttribute('aria-current')}); b.setAttribute('aria-current','true');
+        mostra(x,true); document.getElementById('feat').scrollIntoView({behavior:'smooth',block:'start'}); });
+      mini.appendChild(b);
+    });
+    if(v.length<2) mini.previousElementSibling.hidden=true;
+    if(y.canal_id) document.getElementById('ytMais').href='https://www.youtube.com/channel/'+y.canal_id;
+    document.getElementById('assista-yt').hidden=false;
+    if(y.atualizado) mais.push(y.atualizado); stamp();
+  }).catch(function(){});
+
+  /* ---------- Entrevista em destaque (topo) ----------
+     Mostra a entrevista mais recente que não seja do programa de hoje, porque quem chega
+     ao site em geral já veio pelo programa do dia. O dia em que cada entrevista foi ao ar
+     vem de dados/paginas.json ("datas"); sem ele, vale a data de publicação no YouTube. */
+  function hojeBRT(){ return new Date(Date.now()-3*3600e3).toISOString().slice(0,10); }
+  function destaqueDe(videos,datas){
+    var hoje=hojeBRT(), lista=videos.map(function(x,i){ return {v:x,i:i,d:(datas&&datas[x.id])||(x.publicado||'').slice(0,10)}; });
+    lista.sort(function(a,b){ return a.d<b.d?1:a.d>b.d?-1:a.i-b.i; });
+    for(var k=0;k<lista.length;k++) if(lista[k].d && lista[k].d<hoje) return lista[k].v;
+    return lista.length?lista[0].v:null;
+  }
+  (function(){
+    var card=document.getElementById('hoje'); if(!card) return;
+    function limpa(t){ return (t||'').replace(/\s*\|\s*Prosa Pública\s*$/,''); }
+    function frase(d){ d=(d||'').replace(/https?:\/\/\S+/g,'').replace(/\s+/g,' ').trim();
+      var m=/^(.{20,160}?[.!?])(\s|$)/.exec(d); return m?m[1]:(d.length>140?d.slice(0,140).replace(/\s\S*$/,'')+'…':d); }
+    Promise.all([j('dados/youtube.json').catch(function(){ return null; }), j('dados/paginas.json').catch(function(){ return {}; })]).then(function(r){
+      var y=r[0]||{}, pg=r[1]||{}, slugs=pg.slugs||{};
+      var v=destaqueDe((y.videos||[]).filter(function(x){return !x.short}), pg.datas); if(!v) return;
+      var im=document.getElementById('hojeImg'); im.innerHTML='';
+      var i=el('img'); i.alt=''; i.src='https://i.ytimg.com/vi/'+v.id+'/maxresdefault.jpg';
+      i.onerror=function(){ this.onerror=null; this.src='https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg'; }; im.appendChild(i);
+      var t=limpa(v.titulo), corte=t.lastIndexOf(' | ');
+      if(corte>0){ document.getElementById('hojeTag').textContent='Entrevista completa · '+t.slice(corte+3); t=t.slice(0,corte); }
+      document.getElementById('hojeTit').textContent=t;
+      var f=document.getElementById('hojeFrase'), fr=frase(v.descricao); f.textContent=fr; f.hidden=!fr;
+      card.href=slugs[v.id]?'/programas/'+slugs[v.id]+'/':v.link;
+      card.onclick=function(){ try{ gtag('event','entrevista_destaque',{video:v.id}); }catch(e){} };
+      card.hidden=false;
+    });
+  })();
+
+  var QCOR={'Decidiram por você':'p-cobra','Pra onde foi o dinheiro?':'p-cobra','Notícia mais absurda da semana':'p-leve'};
+  j('dados/conversa.json').then(function(c){
+    var t=c.temas||[]; if(!t.length) return;
+    var list=document.getElementById('convList');
+    if(c.semana) document.getElementById('convSemana').textContent='A conversa da semana · '+c.semana;
+    t.slice(0,6).forEach(function(x){
+      var a=el('article','ct'), top=el('div','top');
+      top.appendChild(el('span','pill '+(QCOR[x.quadro]||'p-voz'),x.quadro||'Prosa Pública'));
+      top.appendChild(el('span','n',x.comentarios+(x.comentarios==1?' comentário':' comentários')));
+      a.appendChild(top); a.appendChild(el('h3','',x.titulo)); a.appendChild(el('p','',x.resumo));
+      (x.falas||[]).slice(0,2).forEach(function(f){ a.appendChild(el('blockquote','','“'+f+'”')); });
+      var v=el('a','ver','Ver a conversa no Instagram →'); v.href=x.link; v.target='_blank'; v.rel='noopener'; a.appendChild(v);
+      list.appendChild(a);
+    });
+    document.getElementById('conversa').hidden=false;
+    if(c.atualizado) mais.push(c.atualizado); stamp();
+  }).catch(function(){});
+
+  j('dados/instagram.json').then(function(g){
+    var list=document.getElementById('igList');
+    (g.posts||[]).slice(0,6).forEach(function(p){
+      var d=el('div','ig'), q=document.createElement('blockquote');
+      q.className='instagram-media'; q.setAttribute('data-instgrm-permalink',p.link); q.setAttribute('data-instgrm-version','14');
+      q.style.cssText='background:#fff;border:0;border-radius:18px;margin:0;max-width:540px;min-width:300px;width:100%;padding:0;overflow:hidden';
+      var a=el('a','ig-fb txt'); a.href=p.link; a.target='_blank'; a.rel='noopener';
+      if(p.quadro) a.appendChild(el('em','',p.quadro)); a.appendChild(el('strong','',p.titulo||'Prosa Pública'));
+      if(p.resumo) a.appendChild(el('small','',p.resumo)); a.appendChild(el('span','','Ver no Instagram'));
+      q.appendChild(a); d.appendChild(q); list.appendChild(d);
+    });
+    var sc=document.createElement('script'); sc.async=true; sc.src='https://www.instagram.com/embed.js'; document.body.appendChild(sc);
+    if(g.atualizado) mais.push(g.atualizado); stamp();
+  }).catch(function(){});
+
+  function stamp(){ if(!mais.length) return; var m=mais.slice().sort().pop();
+    document.getElementById('stamp').textContent='Atualizado em '+new Date(m).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}); }
+
+  var form=document.getElementById('pautaForm'), out=document.getElementById('out'), msg=document.getElementById('msg'), copy=document.getElementById('copyBtn');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var b=document.getElementById('bairro').value.trim(), a=document.getElementById('assunto').value.trim();
+    if(!a){ document.getElementById('assunto').focus(); return; }
+    var t='Pauta para o Prosa Pública\nBairro: '+(b||'não informado')+'\n\n'+a;
+    msg.textContent=t; out.hidden=false; copy.textContent='Copiar mensagem';
+    var w=window.open('https://wa.me/5564992841210?text='+encodeURIComponent(t),'_blank');
+    if(!w){ var l=document.createElement('a'); l.href='https://wa.me/5564992841210?text='+encodeURIComponent(t); l.target='_blank'; l.rel='noopener'; document.body.appendChild(l); l.click(); l.remove(); }
+  });
+  copy.addEventListener('click', function(){
+    var t=msg.textContent;
+    function sel(){ var r=document.createRange(); r.selectNodeContents(msg); var s=getSelection(); s.removeAllRanges(); s.addRange(r); copy.textContent='Texto selecionado. Copie com o atalho do seu aparelho'; }
+    try{ navigator.clipboard.writeText(t).then(function(){ copy.textContent='Copiada'; }, sel); }catch(e){ sel(); }
+  });
+})();
+</script>
+<script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"d7e34a46f69bdf8ce78c9719922608b2"})});</script>
+<script>
+setTimeout(function(){
+  var W=document.documentElement.clientWidth, out=[];
+  document.querySelectorAll('body *').forEach(function(e){
+    var r=e.getBoundingClientRect();
+    if(r.width>0 && (r.right>W+1 || r.left< -1)){
+      var p=e.parentElement, pr=p?p.getBoundingClientRect():null;
+      if(!pr || pr.right<=W+1) out.push(e.tagName.toLowerCase()+'.'+(e.className||'').toString().replace(/\s+/g,'.')+'#'+(e.id||'')+' L'+Math.round(r.left)+' R'+Math.round(r.right)+' W'+W);
+    }
+  });
+  var d=document.createElement('pre'); d.id='DBG'; d.setAttribute('aria-label','DBG');
+  d.textContent='DBG scrollW='+document.documentElement.scrollWidth+' W='+W+'\n'+out.slice(0,40).join('\n');
+  document.body.insertBefore(d,document.body.firstChild);
+},6000);
+</script>
+</body>
+</html>
