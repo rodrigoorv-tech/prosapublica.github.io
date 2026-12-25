@@ -37,27 +37,19 @@
     },
     {
       "id": "reel_destaque",
-      "auto": true,
-      "numero": 12639,
+      "auto": false,
+      "numero": "14 mil",
       "rotulo": "visualizações no reel mais visto dos últimos 30 dias",
       "link": "https://www.instagram.com/reel/DgtEUH2ysm8/",
       "publicado": "2026-12-08",
-      "lido_em": "2026-12-24",
-      "fonte": "Windsor, instagram media_views por post, last_30d"
+      "lido_em": "2026-12-25",
+      "fonte": "Insights do Instagram, aba Conteúdo, 30 dias"
     },
     {
       "id": "publico_idade",
       "auto": false,
       "numero": "65,6%",
       "rotulo": "dos seguidores têm de 25 a 44 anos",
-      "lido_em": "2026-12-25",
-      "fonte": "Insights do Instagram, aba Público"
-    },
-    {
-      "id": "publico_mulheres",
-      "auto": false,
-      "numero": "80,6%",
-      "rotulo": "dos seguidores são mulheres",
       "lido_em": "2026-12-25",
       "fonte": "Insights do Instagram, aba Público"
     },
