@@ -247,7 +247,7 @@ footer a{color:var(--ipe)}
   .hero-grid,.pauta,.apoio-grid{grid-template-columns:minmax(0,1fr)}
   .hero-grid{gap:24px}
   .hero-esq,.hero-dir{display:contents}
-  .hero-txt{order:1} .hoje{order:2;max-width:34rem} .chamadas{order:3;margin-top:0;justify-self:start} .onair{order:4;margin-top:16px}
+  .hero-txt{order:1} .hoje{order:2;max-width:34rem} .chamadas{order:3;margin-top:0;justify-self:start} .tem-roda .chamadas{order:1} .onair{order:4;margin-top:16px}
   .nav ul{gap:14px;font-size:.95rem}
 }
 </style>
@@ -550,7 +550,7 @@ footer a{color:var(--ipe)}
   slots([]);
   j('dados/config.json').then(function(c){
     slots(c.apoiadores);
-    var o=c.apoio_ouvinte||{}; if(o.chave_pix){ document.getElementById('roda').hidden=false; var p=document.getElementById('ouvinte'); p.appendChild(document.createTextNode('Não tem empresa? ')); var l=el('a','','Entre para a Roda de Prosa, a partir de R$ 10 por mês →'); l.href='/apoie/'; p.appendChild(l); p.hidden=false; }
+    var o=c.apoio_ouvinte||{}; if(o.chave_pix){ document.getElementById('roda').hidden=false; document.documentElement.classList.add('tem-roda'); var p=document.getElementById('ouvinte'); p.appendChild(document.createTextNode('Não tem empresa? ')); var l=el('a','','Entre para a Roda de Prosa, a partir de R$ 10 por mês →'); l.href='/apoie/'; p.appendChild(l); p.hidden=false; }
     if(c.aviso){ var a=document.getElementById('aviso'); a.textContent=c.aviso; a.hidden=false; }
   }).catch(function(){});
 
