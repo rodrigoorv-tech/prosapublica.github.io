@@ -242,9 +242,10 @@ def pagina_entrevista(v, slugs, resumos, outros, pauta=None):
     <p>Mande sua pauta para o Prosa pelo <a href="https://wa.me/5564992841210" target="_blank" rel="noopener">WhatsApp</a>. Comércios e instituições de Jataí também podem <a href="/midia-kit/">apoiar o programa</a>.</p>
     <a class="canal-wa" href="{canal}" target="_blank" rel="noopener">Siga o Prosa no WhatsApp</a>
   </aside>
+  {roda}
   {mais}
 </article></main>
-""".format(canal=e(CANAL), t=e(titulo), iso=e(v.get("publicado", "")), d=e(data_br(v.get("publicado"))), id=e(v["id"]),
+""".format(roda=convite_roda(), canal=e(CANAL), t=e(titulo), iso=e(v.get("publicado", "")), d=e(data_br(v.get("publicado"))), id=e(v["id"]),
            texto=paragrafos(texto) or "<p>Entrevista completa do Prosa Pública, o programa sobre Jataí que vai ao ar de segunda a sexta, das 16h às 18h, na Rádio Jataí Goiás.</p>",
            zap=e(compartilhar),
            mais=('<h2>Continue por aqui</h2>\n<ul class="lista">%s%s</ul>\n<p class="acoes"><a class="btn ghost" href="/programas/">Todas as entrevistas</a>%s</p>'
@@ -310,9 +311,10 @@ def pagina_pauta(p, todas):
     <p>Mande sua pauta para o Prosa pelo <a href="https://wa.me/5564992841210" target="_blank" rel="noopener">WhatsApp</a>. A gente lê os documentos e leva ao ar.</p>
     <a class="canal-wa" href="{canal}" target="_blank" rel="noopener">Siga o Prosa no WhatsApp</a>
   </aside>
+  {roda}
   {mais}
 </article></main>
-""".format(canal=e(CANAL), tema=e(p.get("tema")), t=e(p["titulo"]), resumo=e(p.get("resumo")),
+""".format(roda=convite_roda(), canal=e(CANAL), tema=e(p.get("tema")), t=e(p["titulo"]), resumo=e(p.get("resumo")),
            sit='<p class="situacao"><b>Situação:</b> %s</p>' % e(p["situacao"]) if p.get("situacao") else "",
            docs='<ul class="docs">%s</ul>' % "".join(item_doc(d) for d in docs) if docs else '<p class="data">Os documentos desta pauta ainda vão ser listados aqui.</p>',
            encs='<ul class="encs">%s</ul>' % "".join(item_enc(x) for x in encs) if encs else ('<p class="data">Os encaminhamentos desta pauta ainda vão ser listados aqui.</p>' if p.get("encaminhamentos") else '<p class="data">Nenhum encaminhamento registrado até agora.</p>'),
@@ -365,6 +367,75 @@ def cartao_audiencia(x):
         "<small>%s%s</small>" % (e(" · ".join(nota)), link) if (nota or link) else "")
 
 
+def roda():
+    """Dados da Roda de Prosa. Sem chave Pix no config, devolve vazio e nada aparece no site."""
+    try:
+        r = json.load(open("dados/config.json", encoding="utf-8")).get("apoio_ouvinte") or {}
+    except Exception:
+        return {}
+    return r if (r.get("chave_pix") or "").strip() else {}
+
+
+def convite_roda():
+    if not roda():
+        return ""
+    return """<aside class="apoio" aria-label="Roda de Prosa">
+    <b>O Prosa pergunta. Você ajuda a continuar perguntando.</b>
+    <p>Entre para a Roda de Prosa a partir de R$ 10 por mês e mantenha no ar um jornalismo independente, feito em Jataí.</p>
+    <p><a class="btn ipe" href="/apoie/">Entrar para a Roda de Prosa</a></p>
+  </aside>"""
+
+
+def pagina_apoie(r):
+    desc = "Entre para a Roda de Prosa: a partir de R$ 10 por mês, você ajuda a manter no ar o jornalismo independente do Prosa Pública, feito em Jataí."
+    msg = "Olá! Entrei para a Roda de Prosa e quero receber os avisos."
+    zap = "https://wa.me/5564992841210?text=" + re.sub(r"[^A-Za-z0-9\-_.~]", lambda m: "".join("%%%02X" % b for b in m.group(0).encode()), msg)
+    niveis = "".join('<article><h3>%s</h3><span class="valor">R$ %s por mês</span><ul>%s</ul></article>' % (
+        e(n["nome"]), e(str(n["valor"])), "".join("<li>%s</li>" % e(i) for i in n.get("inclui", []))) for n in r.get("niveis", []))
+    receb = "<small>Confira antes de pagar: o nome do recebedor é <b>%s</b>.</small>" % e(r["recebedor"]) if r.get("recebedor") else ""
+    corpo = """<style>
+.pix{{margin-top:28px;background:var(--cerrado);color:#fff;border-radius:18px;padding:22px}}
+.pix span{{display:block;color:var(--on-dark-muted)}}
+.pix code{{display:block;font-family:var(--body);font-weight:600;font-size:1.2rem;margin:6px 0 16px;overflow-wrap:anywhere;user-select:all}}
+.pix button{{min-height:48px;padding:0 20px;border:0;border-radius:12px;background:var(--ipe);color:var(--cerrado);font:600 1rem var(--body);cursor:pointer}}
+.pix small{{display:block;margin-top:14px;color:var(--on-dark-muted)}}.pix small b{{color:#fff}}
+.passos{{margin:24px 0 0;padding-left:1.3em;max-width:62ch}}.passos li{{margin-bottom:10px}}
+</style>
+<main><div class="wrap">
+  <p class="eyebrow">Roda de Prosa</p>
+  <h1>O Prosa pergunta. Você ajuda a continuar perguntando.</h1>
+  <div class="texto"><p>Com R$ 10 por mês, você mantém no ar um jornalismo independente, feito em Jataí. E pergunta ao convidado antes de todo mundo.</p></div>
+  <div class="acoes"><a class="btn ipe" href="#pix">Quero entrar para a Roda</a></div>
+  <h2>Escolha o seu lugar</h2>
+  <div class="pacotes">{niveis}</div>
+  <h2 id="pix">Como apoiar pelo Pix</h2>
+  <div class="pix"><span>Chave Pix</span><code id="chave">{chave}</code><button type="button" id="copiar">Copiar a chave</button>{receb}</div>
+  <ol class="passos">
+    <li>No aplicativo do seu banco, abra o Pix e cole a chave.</li>
+    <li>Digite o valor e escolha <b>agendar</b>, com repetição <b>mensal</b>. O nome muda um pouco de banco para banco.</li>
+    <li><a href="{zap}" target="_blank" rel="noopener">Avise o Prosa no WhatsApp</a>, para começar a receber os avisos da Roda.</li>
+  </ol>
+  <p class="data">Você cancela quando quiser, no próprio banco. Se preferir, também pode apoiar uma vez só.</p>
+  <h2>Combinado</h2>
+  <ul class="docs">
+    <li><b>Quem apoia não escolhe pauta.</b><small>Você pergunta ao convidado, mas a linha editorial e a fiscalização seguem independentes.</small></li>
+    <li><b>As contas ficam abertas.</b><small>Todo mês o Prosa mostra quanto entrou e onde foi usado.</small></li>
+    <li><b>Seu nome só aparece se você quiser.</b></li>
+    <li><b>O Prosa continua gratuito para todos.</b><small>Entrevistas e fiscalização seguem abertas, na Rádio Jataí Goiás, no Instagram e no YouTube.</small></li>
+  </ul>
+</div></main>
+<script>
+document.getElementById('copiar').onclick=function(){{
+  var b=this,c=document.getElementById('chave');
+  function ok(){{b.textContent='Chave copiada';setTimeout(function(){{b.textContent='Copiar a chave'}},2500)}}
+  function sel(){{var r=document.createRange();r.selectNodeContents(c);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selecionada: copie';}}
+  if(navigator.clipboard) navigator.clipboard.writeText(c.textContent).then(ok,sel); else sel();
+}};
+</script>
+""".format(niveis=niveis, chave=e(r["chave_pix"].strip()), receb=receb, zap=e(zap))
+    return cabeca("Roda de Prosa: apoie o Prosa Pública", desc, SITE + "/apoie/", SITE + "/media/og-prosa.jpg", 1200, 630) + corpo + RODAPE
+
+
 def pagina_midiakit(kit, n_entrevistas, audiencia=None):
     desc = "Apoie o Prosa Pública, o programa sobre Jataí na Rádio Jataí Goiás: quem acompanha, o que sua marca ganha e como apoiar."
     itens = list((audiencia or {}).get("itens", []))
@@ -377,15 +448,7 @@ def pagina_midiakit(kit, n_entrevistas, audiencia=None):
                                                          "Olá! Vi o mídia kit e quero saber como apoiar o Prosa Pública.")
     pacotes = "".join("<article><h3>%s</h3><span class=\"valor\">%s</span><ul>%s</ul></article>" % (
         e(p.get("nome")), e(p.get("valor")), "".join("<li>%s</li>" % e(i) for i in p.get("inclui", []))) for p in kit.get("pacotes", []))
-    try:
-        ouvinte = json.load(open("dados/config.json", encoding="utf-8")).get("apoio_ouvinte") or {}
-    except Exception:
-        ouvinte = {}
-    bloco_ouvinte = """<aside class="apoio" aria-label="Apoio de ouvinte">
-    <b>Não tem empresa? Apoie como ouvinte.</b>
-    <p>%s</p>
-    <p><a class="btn" style="color:#fff" href="%s" target="_blank" rel="noopener">Apoiar todo mês</a></p>
-  </aside>""" % (e(ouvinte.get("texto")), e(ouvinte["link"])) if ouvinte.get("link") else ""
+    bloco_ouvinte = convite_roda()
     corpo = """<style>
 .kit-topo .acoes{{margin-top:24px}}
 .ganha{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:28px}}
@@ -519,6 +582,12 @@ def main():
             aud = None
         escreve("midia-kit/index.html", pagina_midiakit(kit, len(videos), aud))
         extras.append(SITE + "/midia-kit/")
+
+    if os.path.isdir("apoie"):
+        shutil.rmtree("apoie")
+    if roda():
+        escreve("apoie/index.html", pagina_apoie(roda()))
+        extras.append(SITE + "/apoie/")
 
     hoje = datetime.now(timezone.utc).date().isoformat()
     urls = [(SITE + "/", hoje), (SITE + "/programas/", (videos[0].get("publicado") or hoje)[:10] if videos else hoje)]

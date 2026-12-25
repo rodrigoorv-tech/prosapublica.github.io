@@ -73,6 +73,9 @@ a{color:inherit}
 .hoje-frase{color:var(--on-dark-muted);font-size:.95rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .hoje-txt em{font-style:normal;font-weight:600;color:var(--ipe)}
 .canal-wa{display:inline-flex;align-self:flex-start;align-items:center;gap:10px;margin-top:24px;min-height:48px;padding:0 20px;border-radius:12px;background:#25D366;color:#0B2E1C;font-weight:600;text-decoration:none}
+.chamadas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.chamadas .canal-wa{margin-top:0}
+.btn-roda{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;background:var(--ipe);color:var(--cerrado);font-weight:600;text-decoration:none}
+.btn-roda[hidden]{display:none}
 .canal-wa::before{content:"";width:10px;height:10px;border-radius:50%;background:#0B2E1C}
 .hero p.lede{margin:24px 0 0;font-size:1.25rem;color:var(--on-dark-muted);max-width:34ch}
 .onair{background:var(--cerrado-2);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:18px}
@@ -244,7 +247,7 @@ footer a{color:var(--ipe)}
   .hero-grid,.pauta,.apoio-grid{grid-template-columns:minmax(0,1fr)}
   .hero-grid{gap:24px}
   .hero-esq,.hero-dir{display:contents}
-  .hero-txt{order:1} .hoje{order:2;max-width:34rem} .canal-wa{order:3;margin-top:0;justify-self:start} .onair{order:4;margin-top:16px}
+  .hero-txt{order:1} .hoje{order:2;max-width:34rem} .chamadas{order:3;margin-top:0;justify-self:start} .onair{order:4;margin-top:16px}
   .nav ul{gap:14px;font-size:.95rem}
 }
 </style>
@@ -307,7 +310,9 @@ footer a{color:var(--ipe)}
           <h1>A conversa que <em>Jataí</em> precisa ter.</h1>
           <p class="lede">Um programa sobre Jataí: a gente, a música, as histórias e o que acontece na cidade. Tudo explicadinho, sem enrolação.</p>
         </div>
-        <a class="canal-wa" href="https://whatsapp.com/channel/0029Vb9p6kCJENxznOWoCd0M" target="_blank" rel="noopener">Siga o Prosa no WhatsApp</a>
+        <div class="chamadas"><a class="btn-roda" id="roda" href="/apoie/" hidden>Apoie o Prosa: R$ 10 por mês</a>
+          <a class="canal-wa" href="https://whatsapp.com/channel/0029Vb9p6kCJENxznOWoCd0M" target="_blank" rel="noopener">Siga o Prosa no WhatsApp</a>
+        </div>
       </div>
 
       <div class="hero-dir">
@@ -545,7 +550,7 @@ footer a{color:var(--ipe)}
   slots([]);
   j('dados/config.json').then(function(c){
     slots(c.apoiadores);
-    var o=c.apoio_ouvinte||{}; if(o.link){ var p=document.getElementById('ouvinte'); p.appendChild(document.createTextNode((o.texto||'')+' ')); var l=el('a','','Apoiar como ouvinte →'); l.href=o.link; l.target='_blank'; l.rel='noopener'; p.appendChild(l); p.hidden=false; }
+    var o=c.apoio_ouvinte||{}; if(o.chave_pix){ document.getElementById('roda').hidden=false; var p=document.getElementById('ouvinte'); p.appendChild(document.createTextNode('Não tem empresa? ')); var l=el('a','','Entre para a Roda de Prosa, a partir de R$ 10 por mês →'); l.href='/apoie/'; p.appendChild(l); p.hidden=false; }
     if(c.aviso){ var a=document.getElementById('aviso'); a.textContent=c.aviso; a.hidden=false; }
   }).catch(function(){});
 

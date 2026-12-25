@@ -4,8 +4,36 @@
   "apoiadores": [],
   "_apoiadores_formato": "lista de {nome, frase, link, logo} — logo é um arquivo em media/ (ex.: media/apoio-loja.png)",
   "apoio_ouvinte": {
-    "link": "",
-    "texto": "Gosta do jornalismo independente do Prosa? Com um valor por mês, você ajuda o programa a continuar perguntando."
+    "chave_pix": "",
+    "recebedor": "",
+    "niveis": [
+      {
+        "valor": 10,
+        "nome": "Um café",
+        "inclui": [
+          "Sabe na véspera quem é o convidado",
+          "Manda a pergunta antes de todo mundo",
+          "Recebe toda sexta o resumo: o que o Prosa perguntou, quem respondeu e quem não respondeu"
+        ]
+      },
+      {
+        "valor": 20,
+        "nome": "Café com bolo",
+        "inclui": [
+          "Tudo do café",
+          "Agradecimento no ar e no site, só se você quiser"
+        ]
+      },
+      {
+        "valor": 50,
+        "nome": "Mesa posta",
+        "inclui": [
+          "Tudo do café com bolo",
+          "Uma visita ao estúdio para acompanhar um programa, com data combinada",
+          "Convite para o encontro anual da Roda"
+        ]
+      }
+    ]
   },
-  "_apoio_ouvinte": "Apoio de pessoa física. O bloco só aparece no site e no mídia kit depois que \"link\" tiver o endereço da campanha (ex.: APOIA.se)."
+  "_apoio_ouvinte": "Roda de Prosa, o apoio de pessoa física. A página /apoie/, o botão do topo e os convites só aparecem depois que \"chave_pix\" for preenchida. \"recebedor\" é o nome que aparece para quem paga."
 }
