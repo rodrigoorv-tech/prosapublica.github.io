@@ -517,8 +517,16 @@ footer a{color:var(--ipe)}
     return {dow:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday), min:(+p.hour%24)*60+(+p.minute), iso:p.year+'-'+p.month+'-'+p.day};
   }
   var st=document.getElementById('statusTxt');
+  var pausa=null, especial=null;
   function status(){
-    var n=agoraBR(), util=n.dow>=1&&n.dow<=5;
+    var n=agoraBR(), util=n.dow>=1&&n.dow<=5, av=document.getElementById('aviso');
+    if(pausa && n.iso>=pausa.de && n.iso<=pausa.ate){
+      if(especial && n.iso===especial.data && n.min>=especial.ini && n.min<especial.fim){ st.textContent='Ao vivo agora · Rádio Jataí Goiás'; box.classList.add('live'); av.hidden=true; return; }
+      box.classList.remove('live');
+      var falta=especial && (n.iso<especial.data || (n.iso===especial.data && n.min<especial.ini));
+      st.textContent=falta?especial.texto:pausa.status;
+      av.textContent=falta?(especial.aviso||pausa.aviso):(especial&&pausa.aviso_depois||pausa.aviso); av.hidden=false; return;
+    }
     if(util && n.min>=960 && n.min<1080){ st.textContent='Ao vivo agora · Rádio Jataí Goiás'; box.classList.add('live'); return; }
     box.classList.remove('live');
     var txt;
@@ -526,7 +534,6 @@ footer a{color:var(--ipe)}
     else { var k=1; while([0,6].indexOf((n.dow+k)%7)>=0) k++; txt=(k===1?'amanhã':DIAS[(n.dow+k)%7])+', às 16h'; }
     st.textContent='Próximo programa: '+txt;
   }
-  status(); setInterval(status,60000);
 
   /* ---------- Dados que se atualizam sozinhos ---------- */
   function j(u){ return fetch(u+'?v='+Date.now()).then(function(r){ if(!r.ok) throw 0; return r.json(); }); }
@@ -549,10 +556,12 @@ footer a{color:var(--ipe)}
   }
   slots([]);
   j('dados/config.json').then(function(c){
+    pausa=c.pausa||null; especial=(c.pausa||{}).especial||null;
     slots(c.apoiadores);
     var o=c.apoio_ouvinte||{}; if(o.chave_pix){ document.getElementById('roda').hidden=false; document.documentElement.classList.add('tem-roda'); var p=document.getElementById('ouvinte'); p.appendChild(document.createTextNode('Não tem empresa? ')); var l=el('a','','Entre para a Roda de Prosa, a partir de R$ 10 por mês →'); l.href='/apoie/'; p.appendChild(l); p.hidden=false; }
+    status(); setInterval(status,60000);
     if(c.aviso){ var a=document.getElementById('aviso'); a.textContent=c.aviso; a.hidden=false; }
-  }).catch(function(){});
+  }).catch(function(){ status(); setInterval(status,60000); });
 
   j('dados/audiencia.json').then(function(c){
     var x={}; (c.itens||[]).forEach(function(i){ x[i.id]=i; });

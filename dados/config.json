@@ -35,5 +35,13 @@
       }
     ]
   },
-  "_apoio_ouvinte": "Roda de Prosa, o apoio de pessoa física. A página /apoie/, o botão do topo e os convites só aparecem depois que \"chave_pix\" for preenchida. \"recebedor\" é o nome que aparece para quem paga."
+  "_apoio_ouvinte": "Roda de Prosa, o apoio de pessoa física. A página /apoie/, o botão do topo e os convites só aparecem depois que \"chave_pix\" for preenchida. \"recebedor\" é o nome que aparece para quem paga.",
+  "pausa": {
+    "de": "2026-12-25",
+    "ate": "2027-01-08",
+    "status": "Pausa de fim de ano",
+    "aviso": "O Prosa está em pausa de fim de ano e volta em janeiro. Enquanto isso, as entrevistas completas estão aqui no site.",
+    "especial": null
+  },
+  "_pausa": "Entre \"de\" e \"ate\", o site mostra a pausa no lugar do próximo programa e volta ao normal sozinho depois. Para anunciar o especial: \"especial\": {\"data\":\"2026-12-31\",\"ini\":960,\"fim\":1080,\"texto\":\"Especial de fim de ano: quinta, 31/12, às 16h\",\"aviso\":\"...\"} (ini e fim em minutos do dia)."
 }
