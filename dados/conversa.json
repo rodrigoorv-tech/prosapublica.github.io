@@ -1,24 +1,35 @@
 {
-  "atualizado": "2026-12-24T18:15:00-03:00",
-  "semana": "18 a 24 de dezembro",
+  "atualizado": "2026-12-25T18:20:00-03:00",
+  "semana": "19 a 25 de dezembro",
   "temas": [
     {
       "link": "https://www.instagram.com/reel/DhJSGQVSCiR/",
       "quadro": "Prosa Pública",
       "titulo": "Auxílio-saúde de R$ 3 mil para vereadores",
-      "comentarios": 45,
-      "resumo": "O auxílio-saúde de R$ 3 mil aprovado em 38 minutos, por 9 a 0, segue como o assunto mais comentado, com pedidos de veto ao prefeito e comparações com a fila do SUS, as horas extras cortadas dos professores e a falta de editais da cultura. Parte dos leitores duvida do veto e há quem diga que qualquer um, no lugar dos vereadores, votaria a favor.",
+      "comentarios": 52,
+      "resumo": "O auxílio-saúde de R$ 3 mil aprovado em 38 minutos, por 9 a 0, segue como o assunto mais comentado, com pedidos de veto ao prefeito e comparações com a fila do SUS, as horas extras cortadas dos professores e os artistas sem edital. Parte dos leitores duvida do veto e há quem diga que qualquer um, no lugar dos vereadores, votaria a favor.",
       "falas": [
         "Não tem lógica, tem que vetar",
         "Seja sincero, se vocês fassem vereadores também vocês votariam a favor."
       ]
     },
     {
+      "link": "https://www.instagram.com/reel/DhRHlDgyMLl/",
+      "quadro": "Prosa Pública",
+      "titulo": "Mãe Leda de Iansã: terreiro, preconceito e banda marcial",
+      "comentarios": 26,
+      "resumo": "Os cortes com a Mãe Leda de Iansã reúnem apoio de quem destaca a importância de falar do preconceito contra as religiões de matriz africana, e um leitor se mostra descrente. No trecho sobre a banda marcial, ex-integrantes lembram a maestra e pedem uma nova banda.",
+      "falas": [
+        "Axé muitas pessoas não conhece e julga muito",
+        "Começa uma nova banda bora aprender toca"
+      ]
+    },
+    {
       "link": "https://www.instagram.com/reel/DhTnMIVSakZ/",
       "quadro": "Prosa Pública",
       "titulo": "Professores de Jataí: piso de 2022 e ameaça de greve",
-      "comentarios": 15,
-      "resumo": "Os cortes com Rosa Helena, do Sintego Regional, reúnem professores que cobram valorização, salário digno e o pagamento do piso de 2022, e criticam a diferença de tratamento entre a categoria e a Câmara. Um comentário questiona a relação das lideranças sindicais com o poder público.",
+      "comentarios": 22,
+      "resumo": "Os cortes com Rosa Helena, do Sintego Regional, reúnem professores que cobram salário digno, valorização e o pagamento do piso de 2022, e criticam a diferença de tratamento entre a categoria e a Câmara. Um comentário questiona a relação das lideranças sindicais com o poder público.",
       "falas": [
         "Merecemos valorização!",
         "Queremos só o que é nosso por direito"
@@ -27,24 +38,10 @@
     {
       "link": "https://www.instagram.com/reel/DhLz1qvySOZ/",
       "quadro": "Prosa Pública",
-      "titulo": "Karine Soares: cultura sem edital e decolonialidade",
-      "comentarios": 14,
-      "resumo": "Os cortes da entrevista com Karine Soares, do Coletivo Atravessamentos, somam elogios de ex-alunos e admiradores à fala sobre decolonialidade e cobranças à prefeitura, à Secretaria de Cultura e aos vereadores pela falta de editais da Aldir Blanc em 2026.",
-      "falas": [
-        "Sem financiamento a cultura não vive!! Vamo agilizar ai prefeitura",
-        "Infelizmente, não há um compromisso com a Cultura, nem vereadores e nem prefeito, TODOS de braços cruzados."
-      ]
-    },
-    {
-      "link": "https://www.instagram.com/reel/DhRHlDgyMLl/",
-      "quadro": "Prosa Pública",
-      "titulo": "Mãe Leda de Iansã: terreiro, preconceito e banda marcial",
-      "comentarios": 13,
-      "resumo": "Os cortes com a Mãe Leda de Iansã receberam apoio de quem destaca a importância de falar sobre o preconceito contra as religiões de matriz africana. No trecho sobre a banda marcial, ex-integrantes lembram a maestra e pedem uma nova banda.",
-      "falas": [
-        "Axé muitas pessoas não conhece e julga muito",
-        "Começa uma nova banda bora aprender toca"
-      ]
+      "titulo": "Karine Soares e a decolonialidade",
+      "comentarios": 9,
+      "resumo": "O corte com Karine Soares, do Coletivo Atravessamentos, sobre decolonialidade recebeu elogios de ex-alunos e admiradores, que pedem para assistir à entrevista completa.",
+      "falas": []
     }
   ]
 }
