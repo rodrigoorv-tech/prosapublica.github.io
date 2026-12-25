@@ -366,28 +366,66 @@ def cartao_audiencia(x):
 
 
 def pagina_midiakit(kit, n_entrevistas, audiencia=None):
-    desc = "Apoie o Prosa Pública, o programa sobre Jataí na Rádio Jataí Goiás: audiência, formatos de apoio e contato."
-    nums = [x for x in (audiencia or {}).get("itens", []) if x.get("numero") not in (None, "")] or list(kit.get("audiencia", []))
+    desc = "Apoie o Prosa Pública, o programa sobre Jataí na Rádio Jataí Goiás: quem acompanha, o que sua marca ganha e como apoiar."
+    itens = list((audiencia or {}).get("itens", []))
+    nums = [x for x in itens if x.get("numero") not in (None, "")] or list(kit.get("audiencia", []))
     if n_entrevistas:
         nums.append({"numero": n_entrevistas, "rotulo": "entrevistas completas no YouTube", "lido_em": datetime.now(BRT).date().isoformat()})
+    lidos = [x["lido_em"] for x in itens if x.get("lido_em")]
+    atual = "números atualizados em " + data_curta(max(lidos)) if lidos else kit.get("atualizado")
     zap = "https://wa.me/5564992841210?text=" + re.sub(r"[^A-Za-z0-9\-_.~]", lambda m: "".join("%%%02X" % b for b in m.group(0).encode()),
                                                          "Olá! Vi o mídia kit e quero saber como apoiar o Prosa Pública.")
     pacotes = "".join("<article><h3>%s</h3><span class=\"valor\">%s</span><ul>%s</ul></article>" % (
         e(p.get("nome")), e(p.get("valor")), "".join("<li>%s</li>" % e(i) for i in p.get("inclui", []))) for p in kit.get("pacotes", []))
-    corpo = """<main><div class="wrap">
+    try:
+        ouvinte = json.load(open("dados/config.json", encoding="utf-8")).get("apoio_ouvinte") or {}
+    except Exception:
+        ouvinte = {}
+    bloco_ouvinte = """<aside class="apoio" aria-label="Apoio de ouvinte">
+    <b>Não tem empresa? Apoie como ouvinte.</b>
+    <p>%s</p>
+    <p><a class="btn" style="color:#fff" href="%s" target="_blank" rel="noopener">Apoiar todo mês</a></p>
+  </aside>""" % (e(ouvinte.get("texto")), e(ouvinte["link"])) if ouvinte.get("link") else ""
+    corpo = """<style>
+.kit-topo .acoes{{margin-top:24px}}
+.ganha{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:28px}}
+.ganha article{{border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}}
+.ganha h3{{font-family:var(--display);font-size:1.3rem;line-height:1.15;margin:0}}
+.ganha p{{margin:0;color:var(--muted)}}
+.ex{{margin-top:auto;border-radius:12px;background:var(--cerrado);color:#fff;padding:14px;min-height:96px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:4px}}
+.ex small{{color:var(--on-dark-muted);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase}}
+.ex b{{color:var(--ipe);line-height:1.3}}
+</style>
+<main><div class="wrap">
+  <div class="kit-topo">
   <p class="eyebrow">Mídia kit · {atual}</p>
-  <h1>Sua marca na conversa da cidade.</h1>
-  <div class="texto"><p>O Prosa Pública é feito em Jataí, para Jataí. São duas horas de rádio ao vivo de segunda a sexta, com entrevistas, música e os assuntos públicos da cidade explicados, que seguem no Instagram e no YouTube.</p></div>
-  <div class="nums">{nums}</div>
-  <p class="data">Os números do Instagram são do perfil @prosapublica. Cada um mostra a data em que foi lido.</p>
+  <h1>Quem é de Jataí já está nesta conversa. Falta a sua marca.</h1>
+  <div class="texto"><p>O Prosa Pública vai ao ar de segunda a sexta, das 16h às 18h, na Rádio Jataí Goiás, e continua no Instagram e no YouTube. É gente da cidade falando da cidade, para quem mora, compra e trabalha aqui.</p></div>
+  <div class="nums">{principais}</div>
+  <div class="acoes"><a class="btn ipe" href="{zap}" target="_blank" rel="noopener">Quero apoiar: chamar no WhatsApp</a></div>
+  </div>
+  <h2>O que a sua marca ganha</h2>
+  <div class="ganha">
+    <article><h3>É falada no rádio</h3><p>Seu nome dito por quem apresenta, no meio de uma conversa que o ouvinte quer ouvir.</p><div class="ex"><small>Exemplo no ar</small><b>“O Gente de Jataí tem o apoio da Sua Marca.”</b></div></article>
+    <article><h3>Aparece na tela</h3><p>Sua marca na transmissão ao vivo do Instagram, junto da entrevista.</p><div class="ex"><small>Exemplo na tela</small><b>Apoio: Sua Marca</b></div></article>
+    <article><h3>Fica a um toque</h3><p>Seu espaço no site, com link direto para o WhatsApp, o Instagram ou a página do seu negócio.</p><div class="ex"><small>Exemplo no site</small><b>Sua Marca · Fale com a gente →</b></div></article>
+  </div>
   <h2>Formas de apoiar</h2>
   <div class="pacotes">{pacotes}</div>
+  <h2>Quem acompanha</h2>
+  <div class="nums">{outros}</div>
+  <p class="data">Os números de redes sociais são do perfil @prosapublica. Cada um mostra a data em que foi lido.</p>
   <h2>Como funciona</h2>
   <ul class="docs">{regras}</ul>
+  <aside class="apoio" aria-label="Rádio Jataí Goiás">
+    <b>No ar pela Rádio Jataí Goiás, a voz do Sudoeste Goiano.</b>
+    <p>O Prosa faz parte da programação da rádio. <a href="https://radiojataigoiasavozdosudoestegoiano.com/" target="_blank" rel="noopener">Conheça e ouça a Rádio Jataí Goiás</a>.</p>
+  </aside>
+  {ouvinte}
   <div class="acoes"><a class="btn ipe" href="{zap}" target="_blank" rel="noopener">Conversar pelo WhatsApp</a><a class="btn ghost" href="/">Ouvir o Prosa ao vivo</a></div>
 </div></main>
-""".format(atual=e(("números atualizados em " + data_curta(max([x.get("lido_em") for x in (audiencia or {}).get("itens", []) if x.get("lido_em")] or [""]))) if max([x.get("lido_em") for x in (audiencia or {}).get("itens", []) if x.get("lido_em")] or [""]) else kit.get("atualizado")), nums="".join(cartao_audiencia(x) for x in nums),
-           pacotes=pacotes, regras="".join("<li><b>%s</b></li>" % e(r) for r in kit.get("regras", [])), zap=e(zap))
+""".format(atual=e(atual), principais="".join(cartao_audiencia(x) for x in nums[:3]), outros="".join(cartao_audiencia(x) for x in nums[3:]),
+           pacotes=pacotes, regras="".join("<li><b>%s</b></li>" % e(r) for r in kit.get("regras", [])), zap=e(zap), ouvinte=bloco_ouvinte)
     return cabeca("Mídia kit | Prosa Pública", desc, SITE + "/midia-kit/", SITE + "/media/og-prosa.jpg", 1200, 630) + corpo + RODAPE
 
 

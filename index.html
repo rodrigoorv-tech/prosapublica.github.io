@@ -328,6 +328,7 @@ footer a{color:var(--ipe)}
           <span id="playLabel">Ouvir a rádio agora</span>
         </button>
         <p class="fallback" id="fallback" hidden>O player não abriu aqui. <a href="https://radiojataigoiasavozdosudoestegoiano.com/" target="_blank" rel="noopener">Ouça pelo site da rádio</a>.</p>
+        <p style="grid-column:1/-1;margin:0;font-size:.9rem">O Prosa vai ao ar pela <a href="https://radiojataigoiasavozdosudoestegoiano.com/" target="_blank" rel="noopener">Rádio Jataí Goiás, a voz do Sudoeste Goiano</a>.</p>
         <audio id="radio" preload="none" src="https://servidor22-3.brlogic.com:7020/live?source=prosapublica"></audio>
       </div>
       </div>
@@ -457,11 +458,12 @@ footer a{color:var(--ipe)}
     <div class="wrap apoio-grid">
       <div>
         <p class="eyebrow">Apoie e divulgue</p>
-        <h2>Sua marca na conversa da cidade.</h2>
-        <p class="intro">O Prosa é feito em Jataí, para Jataí, de segunda a sexta. Comércios, profissionais e instituições da cidade podem estar ao lado do programa e falar com quem acompanha o que acontece por aqui.</p>
+        <h2>Quem é de Jataí já está nesta conversa. Falta a sua marca.</h2>
+        <p class="intro"><span id="apoioNum"></span>Comércios, profissionais e instituições da cidade podem ser falados no rádio, aparecer na tela e ficar a um toque de quem mora, compra e trabalha aqui.</p>
         <p class="nota">O apoio não compra pauta: a linha editorial e a fiscalização seguem independentes.</p>
-        <a class="btn" id="apoioBtn" href="https://wa.me/5564992841210?text=Ol%C3%A1!%20Quero%20saber%20como%20divulgar%20minha%20marca%20no%20Prosa%20P%C3%BAblica." target="_blank" rel="noopener" style="text-decoration:none">Conversar pelo WhatsApp</a>
-        <p class="nota"><a href="/midia-kit/">Ver o mídia kit, com audiência e formas de apoio →</a></p>
+        <a class="btn" id="apoioBtn" href="https://wa.me/5564992841210?text=Ol%C3%A1!%20Quero%20saber%20como%20divulgar%20minha%20marca%20no%20Prosa%20P%C3%BAblica." target="_blank" rel="noopener" style="text-decoration:none">Quero apoiar: chamar no WhatsApp</a>
+        <p class="nota"><a href="/midia-kit/">Ver o que a sua marca ganha, quem acompanha e as formas de apoio →</a></p>
+        <p class="nota" id="ouvinte" hidden></p>
       </div>
       <ul class="formas">
         <li><b>Na rádio</b><span>Chamadas e menção de apoio durante o programa, das 16h às 18h.</span></li>
@@ -543,7 +545,13 @@ footer a{color:var(--ipe)}
   slots([]);
   j('dados/config.json').then(function(c){
     slots(c.apoiadores);
+    var o=c.apoio_ouvinte||{}; if(o.link){ var p=document.getElementById('ouvinte'); p.appendChild(document.createTextNode((o.texto||'')+' ')); var l=el('a','','Apoiar como ouvinte →'); l.href=o.link; l.target='_blank'; l.rel='noopener'; p.appendChild(l); p.hidden=false; }
     if(c.aviso){ var a=document.getElementById('aviso'); a.textContent=c.aviso; a.hidden=false; }
+  }).catch(function(){});
+
+  j('dados/audiencia.json').then(function(c){
+    var x={}; (c.itens||[]).forEach(function(i){ x[i.id]=i; });
+    if(x.alcance_30d&&x.publico_jatai) document.getElementById('apoioNum').textContent='Em 30 dias, '+Number(x.alcance_30d.numero).toLocaleString('pt-BR')+' pessoas viram o Prosa nas redes, e '+x.publico_jatai.numero+' dos seguidores são de Jataí. ';
   }).catch(function(){});
 
   j('dados/central.json').then(function(c){

@@ -2,5 +2,10 @@
   "youtube_canal": "@ProsaPublica",
   "aviso": "",
   "apoiadores": [],
-  "_apoiadores_formato": "lista de {nome, frase, link, logo} — logo é um arquivo em media/ (ex.: media/apoio-loja.png)"
+  "_apoiadores_formato": "lista de {nome, frase, link, logo} — logo é um arquivo em media/ (ex.: media/apoio-loja.png)",
+  "apoio_ouvinte": {
+    "link": "",
+    "texto": "Gosta do jornalismo independente do Prosa? Com um valor por mês, você ajuda o programa a continuar perguntando."
+  },
+  "_apoio_ouvinte": "Apoio de pessoa física. O bloco só aparece no site e no mídia kit depois que \"link\" tiver o endereço da campanha (ex.: APOIA.se)."
 }

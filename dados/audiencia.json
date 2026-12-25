@@ -2,30 +2,38 @@
   "_como_usar": "Números de audiência do mídia kit. Os itens com \"auto\": true são atualizados pela rotina diária; os outros, à mão. Atualize \"numero\" e \"lido_em\" juntos. Se uma leitura falhar, deixe o item como está: a página continua mostrando o último número, com a data dele. Só números do perfil @prosapublica.",
   "itens": [
     {
-      "id": "seguidores",
-      "auto": true,
-      "numero": 5032,
-      "rotulo": "seguidores no Instagram @prosapublica",
-      "lido_em": "2026-12-24",
-      "fonte": "Windsor, instagram followers_count"
+      "id": "alcance_30d",
+      "auto": false,
+      "numero": 33889,
+      "rotulo": "pessoas viram o Prosa em 30 dias, no Instagram e no Facebook",
+      "ate": "2026-12-24",
+      "lido_em": "2026-12-25",
+      "fonte": "Insights do Instagram, painel de 30 dias"
     },
     {
       "id": "visualizacoes_30d",
       "auto": false,
-      "numero": 137905,
-      "rotulo": "visualizações no Instagram em 30 dias",
-      "ate": "2026-12-23",
-      "lido_em": "2026-12-23",
+      "numero": 193228,
+      "rotulo": "visualizações em 30 dias, no Instagram e no Facebook",
+      "ate": "2026-12-24",
+      "lido_em": "2026-12-25",
       "fonte": "Insights do Instagram, painel de 30 dias"
     },
     {
-      "id": "alcance_30d",
+      "id": "publico_jatai",
       "auto": false,
-      "numero": 29588,
-      "rotulo": "contas alcançadas no Instagram em 30 dias",
-      "ate": "2026-12-23",
-      "lido_em": "2026-12-23",
-      "fonte": "Insights do Instagram, painel de 30 dias"
+      "numero": "56,7%",
+      "rotulo": "dos seguidores são de Jataí",
+      "lido_em": "2026-12-25",
+      "fonte": "Insights do Instagram, aba Público"
+    },
+    {
+      "id": "seguidores",
+      "auto": true,
+      "numero": 5045,
+      "rotulo": "seguidores no Instagram @prosapublica",
+      "lido_em": "2026-12-25",
+      "fonte": "Windsor, instagram followers_count"
     },
     {
       "id": "reel_destaque",
@@ -36,6 +44,22 @@
       "publicado": "2026-12-08",
       "lido_em": "2026-12-24",
       "fonte": "Windsor, instagram media_views por post, last_30d"
+    },
+    {
+      "id": "publico_idade",
+      "auto": false,
+      "numero": "65,6%",
+      "rotulo": "dos seguidores têm de 25 a 44 anos",
+      "lido_em": "2026-12-25",
+      "fonte": "Insights do Instagram, aba Público"
+    },
+    {
+      "id": "publico_mulheres",
+      "auto": false,
+      "numero": "80,6%",
+      "rotulo": "dos seguidores são mulheres",
+      "lido_em": "2026-12-25",
+      "fonte": "Insights do Instagram, aba Público"
     },
     {
       "id": "radio",
