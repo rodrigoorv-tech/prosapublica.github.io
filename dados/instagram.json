@@ -1,6 +1,18 @@
 {
-  "atualizado": "2026-12-25T18:20:00-03:00",
+  "atualizado": "2026-12-26T18:15:00-03:00",
   "posts": [
+    {
+      "link": "https://www.instagram.com/reel/DhatJceSIsO/",
+      "quadro": "Gente de Jataí",
+      "titulo": "Ferrari parada não chega a lugar nenhum",
+      "resumo": "Moni Carmo, artista plástica, fala de dom e de prática"
+    },
+    {
+      "link": "https://www.instagram.com/reel/DhY5oyvyR4N/",
+      "quadro": "Prosa Pública",
+      "titulo": "Gatinho preso no esgoto é resgatado na véspera de Natal",
+      "resumo": "Bombeiros quebram o piso no Jardim Primavera para salvar o gato"
+    },
     {
       "link": "https://www.instagram.com/reel/DhYsvuKStDn/",
       "quadro": "Gente de Jataí",
@@ -24,18 +36,6 @@
       "quadro": "Gente de Jataí",
       "titulo": "Vai sair ônibus de Jataí para a posse em Brasília",
       "resumo": "Deiner Costa organiza a caravana de 4 de janeiro"
-    },
-    {
-      "link": "https://www.instagram.com/reel/DhWB0JTS9cC/",
-      "quadro": "Gente de Jataí",
-      "titulo": "De Jataí ao Carrousel du Louvre, em Paris",
-      "resumo": "Moni Carmo, artista plástica e técnica da UFJ"
-    },
-    {
-      "link": "https://www.instagram.com/reel/DhVhXMmywPQ/",
-      "quadro": "Prosa Pública",
-      "titulo": "Vai ter greve dos profissionais da educação em Jataí?",
-      "resumo": "Rosa Helena, do Sintego Regional, fala da assembleia da categoria"
     }
   ]
 }
