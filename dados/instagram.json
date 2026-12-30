@@ -1,6 +1,12 @@
 {
-  "atualizado": "2026-12-26T18:15:00-03:00",
+  "atualizado": "2026-12-30T18:15:00-03:00",
   "posts": [
+    {
+      "link": "https://www.instagram.com/reel/Dhk4E8CyA_X/",
+      "quadro": "Prosa Pública",
+      "titulo": "Para quem cansou de ver e calar",
+      "resumo": "Retrospectiva de 2026: 19 convidados puxaram a cadeira do Prosa"
+    },
     {
       "link": "https://www.instagram.com/reel/DhatJceSIsO/",
       "quadro": "Gente de Jataí",
@@ -30,12 +36,6 @@
       "quadro": "Prosa Pública",
       "titulo": "Feliz Natal do Prosa Pública",
       "resumo": "Qual história sempre volta na ceia da sua família?"
-    },
-    {
-      "link": "https://www.instagram.com/reel/DhWLNA3yT8O/",
-      "quadro": "Gente de Jataí",
-      "titulo": "Vai sair ônibus de Jataí para a posse em Brasília",
-      "resumo": "Deiner Costa organiza a caravana de 4 de janeiro"
     }
   ]
 }
