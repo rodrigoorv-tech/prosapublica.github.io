@@ -521,7 +521,7 @@ footer a{color:var(--ipe)}
   function status(){
     var n=agoraBR(), util=n.dow>=1&&n.dow<=5, av=document.getElementById('aviso');
     if(pausa && n.iso>=pausa.de && n.iso<=pausa.ate){
-      if(especial && n.iso===especial.data && n.min>=especial.ini && n.min<especial.fim){ st.textContent='Ao vivo agora · Rádio Jataí Goiás'; box.classList.add('live'); av.hidden=true; return; }
+      if(especial && n.iso===especial.data && n.min>=especial.ini && n.min<especial.fim){ st.textContent='No ar agora · Rádio Jataí Goiás'; box.classList.add('live'); av.hidden=true; return; }
       box.classList.remove('live');
       var falta=especial && (n.iso<especial.data || (n.iso===especial.data && n.min<especial.ini));
       st.textContent=falta?especial.texto:pausa.status;
