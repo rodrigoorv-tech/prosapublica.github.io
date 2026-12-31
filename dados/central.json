@@ -1,11 +1,12 @@
 {
-  "atualizado": "2026-12-30T18:15:00-03:00",
-  "proximo": {
-    "data": "2026-12-31",
-    "titulo": "Especial de fim de ano: 23 animais e uma Kombi chamada Claudinha",
-    "convidado": "Carol Campos, enfermeira e cuidadora, jataiense que vive em Florianópolis"
-  },
+  "atualizado": "2026-12-31T18:15:00-03:00",
+  "proximo": null,
   "programas": [
+    {
+      "data": "2026-12-31",
+      "titulo": "De Florianópolis: a Kombi dos 23 animais e as cadeiras da Câmara",
+      "convidado": "Carol Campos, enfermeira e cuidadora, e o marido, Abrahão Santana"
+    },
     {
       "data": "2026-12-24",
       "titulo": "Gente de Jataí com Deiner Costa: o corretor, o militante e a caravana",
@@ -30,11 +31,6 @@
       "data": "2026-12-16",
       "titulo": "Gente de Jataí com a Professora Socorro: educação antirracista e sala de aula",
       "convidado": "Professora Socorro, pedagoga e professora das séries iniciais da rede pública"
-    },
-    {
-      "data": "2026-12-15",
-      "titulo": "Prosa Especial com Delúbio Soares e o dinheiro do Natal Encantado",
-      "convidado": "Delúbio Soares, professor e ex-tesoureiro nacional do PT"
     }
   ]
 }
