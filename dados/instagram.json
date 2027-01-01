@@ -1,6 +1,12 @@
 {
-  "atualizado": "2026-12-30T18:15:00-03:00",
+  "atualizado": "2027-01-01T18:15:00-03:00",
   "posts": [
+    {
+      "link": "https://www.instagram.com/reel/DhoTy31ylEn/",
+      "quadro": "Prosa Pública",
+      "titulo": "Um brinde a quem cansou de ver e calar",
+      "resumo": "Mensagem de ano novo: em janeiro, a conversa continua na rádio"
+    },
     {
       "link": "https://www.instagram.com/reel/Dhk4E8CyA_X/",
       "quadro": "Prosa Pública",
@@ -30,12 +36,6 @@
       "quadro": "Prosa Pública",
       "titulo": "Os seis pedidos de Jataí ao Papai Noel",
       "resumo": "Castração, neuropediatras, cultura, piso dos professores e outras cobranças"
-    },
-    {
-      "link": "https://www.instagram.com/reel/DhWaKNsS7-L/",
-      "quadro": "Prosa Pública",
-      "titulo": "Feliz Natal do Prosa Pública",
-      "resumo": "Qual história sempre volta na ceia da sua família?"
     }
   ]
 }
